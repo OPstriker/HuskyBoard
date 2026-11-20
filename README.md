@@ -1,75 +1,74 @@
-# React + TypeScript + Vite
+# HuskyBoard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+HuskyBoard is a web-based bulletin board for Northeastern campus events, organized around
+when events happen. Students can browse campus events by day on a weekly calendar, filter
+them by followed clubs or tags, save the events they care about, download events to their
+calendar (.ics), and browse and follow Northeastern clubs.
 
-Currently, two official plugins are available:
+HuskyBoard runs entirely in the browser. There is no backend and no login: club and event
+data is supplied by stub data, and saved events and followed clubs are stored in local
+storage.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Team
 
-## React Compiler
+Team 3, CS3484
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Alayna Fu
+- Motto Sereeyothin
+- Ashley Yoon
+- Gulnas Moshkovich
+- Sanjith Sunil
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- TypeScript and React, built with Vite
+- Vitest (unit tests) and Playwright (end-to-end tests)
+- ESLint for linting
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Getting Started
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Prerequisites
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- [Node.js](https://nodejs.org/) 22 or later (includes npm)
 
+### Install
+
+```bash
+git clone https://github.com/OPstriker/HuskyBoard.git
+cd HuskyBoard
+npm install
+npx playwright install chromium
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### Run the development server
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+npm run dev
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Then open http://localhost:5173 in your browser.
 
+### Build for production
+
+```bash
+npm run build
+npm run preview
+```
+
+## Tests
+
+| Command | Description |
+|---|---|
+| `npm test` | Run unit tests in watch mode |
+| `npm run test:unit` | Run unit tests once |
+| `npm run test:e2e` | Build the app and run end-to-end tests |
+| `npm run test:all` | Run all tests |
+
+See [tests/README.md](tests/README.md) for the test directory structure and how each
+test corresponds to the requirements in Part 4 of our report.
+
+## Linting
+
+```bash
+npm run lint
 ```
