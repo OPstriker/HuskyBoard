@@ -1,0 +1,17 @@
+[
+  {
+    "id": "kasa",
+    "name": "Korean American Student Association",
+    "description": "PLACEHOLDER (replace in issue #2). A community celebrating Korean culture through food, games and events."
+  },
+  {
+    "id": "nuts",
+    "name": "Northeastern University Table Tennis",
+    "description": "PLACEHOLDER (replace in issue #2). Casual and competitive table tennis for all skill levels."
+  },
+  {
+    "id": "nu-electric-racing",
+    "name": "Northeastern Electric Racing",
+    "description": "PLACEHOLDER (replace in issue #2). Students designing and building an electric race car."
+  }
+]

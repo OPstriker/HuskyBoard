@@ -32,7 +32,10 @@ tests/
 ├── setup.ts                  Vitest setup (loads jest-dom matchers)
 ├── unit/
 │   ├── smoke.test.tsx
-│   └── studentStore.test.ts  DR-1, DR-2
+│   ├── studentStore.test.ts  DR-1, DR-2
+│   ├── uiStore.test.ts       Store side of DR-3, DR-4
+│   ├── selectors.test.ts     Calendar week + filter logic used by FR-2, FR-6
+│   └── seedData.test.ts      Seed data integrity
 └── e2e/
     ├── calendar.spec.ts      FR-1, FR-6, FR-10
     ├── clubs.spec.ts         FR-7
@@ -74,8 +77,8 @@ tests/
 
 | ID   | Requirement                                                                    | Priority  | How to Test (Part 4)                                                                            | Test File                                                | Status      |
 |------|--------------------------------------------------------------------------------|-----------|-------------------------------------------------------------------------------------------------|----------------------------------------------------------|-------------|
-| DR-1 | Saved Events must persist across sessions                                      | Must-have | A Unit test that checks that events are stored in local storage.                                | [`unit/studentStore.test.ts`](unit/studentStore.test.ts) | Placeholder |
-| DR-2 | Followed Clubs must persist across sessions                                    | Must-have | A Unit test that checks that followed clubs are stored in local storage.                        | [`unit/studentStore.test.ts`](unit/studentStore.test.ts) | Placeholder |
+| DR-1 | Saved Events must persist across sessions                                      | Must-have | A Unit test that checks that events are stored in local storage.                                | [`unit/studentStore.test.ts`](unit/studentStore.test.ts) | Implemented |
+| DR-2 | Followed Clubs must persist across sessions                                    | Must-have | A Unit test that checks that followed clubs are stored in local storage.                        | [`unit/studentStore.test.ts`](unit/studentStore.test.ts) | Implemented |
 | DR-3 | Filters must persist across page navigation, but not sessions.                 | Must-have | An e2e test that checks that filters are kept after navigating to different pages.              | [`e2e/persistence.spec.ts`](e2e/persistence.spec.ts)     | Placeholder |
 | DR-4 | Selected calendar weeks must persist across page navigation, but not sessions. | Must-have | An e2e test that checks that the selected week is the same after navigating to different pages. | [`e2e/persistence.spec.ts`](e2e/persistence.spec.ts)     | Placeholder |
 
@@ -106,3 +109,7 @@ the interface runs.
 |---------------------------------------------------|----------------------------------------------|-------------|
 | The App component renders                         | [`unit/smoke.test.tsx`](unit/smoke.test.tsx) | Implemented |
 | The interface loads in the browser without errors | [`e2e/smoke.spec.ts`](e2e/smoke.spec.ts)     | Implemented |
+| UI store: week navigation, filters, session-only (store side of DR-3/DR-4) | [`unit/uiStore.test.ts`](unit/uiStore.test.ts) | Implemented |
+| Calendar selectors: week range, tag/club filter logic, week helpers | [`unit/selectors.test.ts`](unit/selectors.test.ts) | Implemented |
+| Seed data: unique ids, events reference real clubs, valid times | [`unit/seedData.test.ts`](unit/seedData.test.ts) | Implemented |
+| StudentStore edge cases: empty and corrupt localStorage | [`unit/studentStore.test.ts`](unit/studentStore.test.ts) | Implemented |

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "kasa-hwachae-night",
+    "title": "Hwachae Night",
+    "clubId": "kasa",
+    "start": "2026-12-03T19:00:00-05:00",
+    "end": "2026-12-03T21:00:00-05:00",
+    "location": "Curry Student Center 226",
+    "description": "PLACEHOLDER (replace in issue #2). Join us for a fun night of games, activities and hwachae! All ingredients will be provided.",
+    "tags": ["Food", "Culture"]
+  },
+  {
+    "id": "nuts-open-play",
+    "title": "Open Play",
+    "clubId": "nuts",
+    "start": "2026-12-01T18:00:00-05:00",
+    "end": "2026-12-01T20:00:00-05:00",
+    "location": "Marino Recreation Center",
+    "description": "PLACEHOLDER (replace in issue #2). Drop in and play, paddles provided.",
+    "tags": ["Sports"]
+  },
+  {
+    "id": "ner-info-session",
+    "title": "New Member Info Session",
+    "clubId": "nu-electric-racing",
+    "start": "2026-12-09T18:30:00-05:00",
+    "end": "2026-12-09T19:30:00-05:00",
+    "location": "Snell Engineering 108",
+    "description": "PLACEHOLDER (replace in issue #2). Learn about our subteams and how to get involved.",
+    "tags": ["Engineering", "Food"]
+  }
+]
