@@ -22,8 +22,23 @@ Team 3, CS3484
 ## Tech Stack
 
 - TypeScript and React, built with Vite
+- Chakra UI (components), React Router (routing), react-icons
+- Zustand (state management)
 - Vitest (unit tests) and Playwright (end-to-end tests)
 - ESLint for linting
+
+## Architecture
+
+Components + Flux: React components build the UI, and Zustand stores manage the data.
+Any component can read a store or call its actions.
+
+| Layer | Location | Responsibility |
+|---|---|---|
+| Types | `src/types/` | `CampusEvent`, `Club`, `Student` |
+| Seed data | `src/data/` | JSON stub data for clubs and events |
+| Stores | `src/stores/` | `useEventStore` and `useClubStore` (seeded from the JSON), `useStudentStore` (saved events and followed clubs, persisted to localStorage), `useUiStore` (selected week and filters, in memory only) |
+| Selectors | `src/stores/selectors.ts` | Pure functions that derive which events the calendar shows for the selected week and filters |
+| Helpers | `src/utils/week.ts` | Week math for the calendar (weeks start on Sunday) |
 
 ## Getting Started
 
