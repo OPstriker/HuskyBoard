@@ -32,10 +32,13 @@ tests/
 ├── setup.ts                  Vitest setup (loads jest-dom matchers)
 ├── unit/
 │   ├── smoke.test.tsx
+│   ├── routes.test.tsx       Every route renders its page; navbar marks the current page
 │   ├── studentStore.test.ts  DR-1, DR-2
 │   ├── uiStore.test.ts       Store side of DR-3, DR-4
 │   ├── selectors.test.ts     Calendar week + filter logic used by FR-2, FR-6
 │   └── seedData.test.ts      Seed data integrity
+├── utils/
+│   └── renderWithRouter.tsx  Renders the real routes in memory for unit tests
 └── e2e/
     ├── calendar.spec.ts      FR-1, FR-6, FR-10
     ├── clubs.spec.ts         FR-7
@@ -70,7 +73,7 @@ tests/
 | FR-6  | Browse events on the calendar by either the arrows on either side of the week on the calendar or manually type in a date in which a month pop-up appears; scroll to look through a day | Must-have    | An e2e test that uses arrows to change the calendar week, and to use the pop up calendar to select a specific day/week.                                      | [`e2e/calendar.spec.ts`](e2e/calendar.spec.ts)         | Placeholder |
 | FR-7  | Follow/unfollow a club from the event details page and the club is now filterable on the overview through Following                                                                    | Must-have    | An e2e test that follows/unfollows clubs and checks that the user's following list increases/decreases and the filtering option increases/decreases as well. | [`e2e/clubs.spec.ts`](e2e/clubs.spec.ts)               | Placeholder |
 | FR-8  | Click on a clubs account from the event details page which takes the user to the club's profile                                                                                        | Must-have    | An e2e test that tests the navigation route.                                                                                                                 | [`e2e/navigation.spec.ts`](e2e/navigation.spec.ts)     | Placeholder |
-| FR-9  | Pressing each icon on the navbar navigates to the respective page                                                                                                                      | Must-have    | An e2e test that tests navigation to each page via navbar.                                                                                                   | [`e2e/navigation.spec.ts`](e2e/navigation.spec.ts)     | Placeholder |
+| FR-9  | Pressing each icon on the navbar navigates to the respective page                                                                                                                      | Must-have    | An e2e test that tests navigation to each page via navbar.                                                                                                   | [`e2e/navigation.spec.ts`](e2e/navigation.spec.ts)     | Implemented |
 | FR-10 | Hovering over events in the calendar overview shows a preview pop-up of the event's graphic                                                                                            | Nice-To-Have | An e2e test that simulates hover behavior and expects a pop up component.                                                                                    | [`e2e/calendar.spec.ts`](e2e/calendar.spec.ts)         | Placeholder |
 
 ## Data Requirements
@@ -86,7 +89,7 @@ tests/
 
 | ID   | Requirement                                      | Priority  | How to Test (Part 4)                                                                 | Test File                                      | Status      |
 |------|--------------------------------------------------|-----------|--------------------------------------------------------------------------------------|------------------------------------------------|-------------|
-| IR-1 | All clickable UI components must have a tool tip | Must-have | e2e tests that simulate hover behavior on clickable components and expect a tooltip. | [`e2e/tooltips.spec.ts`](e2e/tooltips.spec.ts) | Placeholder |
+| IR-1 | All clickable UI components must have a tool tip | Must-have | e2e tests that simulate hover behavior on clickable components and expect a tooltip. | [`e2e/tooltips.spec.ts`](e2e/tooltips.spec.ts) | Partial (navbar implemented) |
 
 ## Constraint Requirements
 
@@ -107,7 +110,8 @@ the interface runs.
 
 | Test                                              | Test File                                    | Status      |
 |---------------------------------------------------|----------------------------------------------|-------------|
-| The App component renders                         | [`unit/smoke.test.tsx`](unit/smoke.test.tsx) | Implemented |
+| The home page renders                             | [`unit/smoke.test.tsx`](unit/smoke.test.tsx) | Implemented |
+| Every route renders its page; navbar marks and navigates to the current page | [`unit/routes.test.tsx`](unit/routes.test.tsx) | Implemented |
 | The interface loads in the browser without errors | [`e2e/smoke.spec.ts`](e2e/smoke.spec.ts)     | Implemented |
 | UI store: week navigation, filters, session-only (store side of DR-3/DR-4) | [`unit/uiStore.test.ts`](unit/uiStore.test.ts) | Implemented |
 | Calendar selectors: week range, tag/club filter logic, week helpers | [`unit/selectors.test.ts`](unit/selectors.test.ts) | Implemented |
