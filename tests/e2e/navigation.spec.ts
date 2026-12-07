@@ -1,4 +1,4 @@
-import { test } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 
 test.fixme('FR-8: clicking the club on an event page opens the club profile', async () => {
     // 1. Open an event page
@@ -6,9 +6,22 @@ test.fixme('FR-8: clicking the club on an event page opens the club profile', as
     // 3. Expect the Club Profile page for that club
 })
 
-test.fixme('FR-9: each navbar icon navigates to its page', async () => {
-    // 1. Go to Home (/)
-    // 2. Click Browse Clubs and expect the Browse Clubs page and that nav item highlighted
-    // 3. Click Saved Events and expect the Saved Events page and that nav item highlighted
-    // 4. Click Home and expect the All Campus Events calendar
+test('FR-9: each navbar icon navigates to its page', async ({ page }) => {
+    await page.goto('/')
+    const nav = page.getByRole('navigation', { name: 'Main' })
+
+    const destinations = [
+        { link: 'Browse Clubs', url: '/clubs', heading: 'Browse Clubs' },
+        { link: 'Saved Events', url: '/saved', heading: 'Saved Events' },
+        { link: 'Home', url: '/', heading: 'All Campus Events' },
+    ]
+
+    for (const { link, url, heading } of destinations) {
+        await test.step(`navigate to ${link}`, async () => {
+            await nav.getByRole('link', { name: link }).click()
+            await expect(page).toHaveURL(url)
+            await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible()
+            await expect(nav.getByRole('link', { name: link })).toHaveAttribute('aria-current', 'page')
+        })
+    }
 })
