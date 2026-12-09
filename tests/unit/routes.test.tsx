@@ -8,7 +8,8 @@ describe('routes', () => {
         ['/saved', 'Saved Events'],
         ['/clubs', 'Browse Clubs'],
         ['/clubs/any-club', 'Club Profile'],
-        ['/events/any-event', 'Event Page'],
+        ['/events/kasa-hwachae-night', 'Hwachae Night'],
+        ['/events/no-such-event', 'Event not found'],
         ['/no-such-page', 'Page not found'],
     ])('%s shows the "%s" page', async (path, heading) => {
         renderWithRouter(path)
