@@ -15,6 +15,8 @@ test('FR-4: saving/unsaving from the event page updates the saved events list', 
             const stored = JSON.parse(localStorage.getItem('huskyboard-student') ?? 'null')
             return (stored?.state.savedEvents ?? []).map((s: { eventId: string }) => s.eventId)
         })
+    const savedList = page.getByRole('list', { name: 'Saved events' })
+    const goToSavedEvents = () => page.getByRole('link', { name: 'Saved Events' }).click()
 
     // 1. Open an event page
     await page.goto('/events/kasa-hwachae-night')
@@ -27,13 +29,74 @@ test('FR-4: saving/unsaving from the event page updates the saved events list', 
     )
     await expect.poll(savedEventIds).toEqual(['kasa-hwachae-night'])
 
-    // TODO: once the Saved Events page is built, go to it here and expect the event in the list.
+    // 3. Go to Saved Events and expect the event in the list
+    await goToSavedEvents()
+    await expect(savedList.getByRole('listitem')).toHaveCount(1)
+    await expect(savedList.getByRole('link', { name: 'Hwachae Night' })).toBeVisible()
 
-    // 3. Click Saved again; expect the button back to Save and the event removed
+    // 4. Return to the event, click Saved; expect the button back to Save and the event removed
+    await savedList.getByRole('link', { name: 'Hwachae Night' }).click()
     await page.getByRole('button', { name: 'Saved', exact: true }).click()
     await expect(page.getByRole('button', { name: 'Save', exact: true })).toHaveAttribute(
         'aria-pressed',
         'false',
     )
     await expect.poll(savedEventIds).toEqual([])
+
+    await goToSavedEvents()
+    await expect(page.getByRole('heading', { name: 'No saved events yet' })).toBeVisible()
+})
+
+test.describe('Saved Events page', () => {
+    // Saves three events directly in localStorage, oldest save first.
+    test.beforeEach(async ({ page }) => {
+        await page.addInitScript(() => {
+            localStorage.setItem(
+                'huskyboard-student',
+                JSON.stringify({
+                    state: {
+                        savedEvents: [
+                            { eventId: 'nuts-open-play', savedAt: '2026-12-01T10:00:00.000Z' },
+                            { eventId: 'kasa-hwachae-night', savedAt: '2026-12-02T10:00:00.000Z' },
+                            { eventId: 'hsg-case-workshop', savedAt: '2026-12-03T10:00:00.000Z' },
+                        ],
+                        followedClubIds: [],
+                    },
+                    version: 0,
+                }),
+            )
+        })
+        await page.goto('/saved')
+    })
+
+    test('lists saved events, most recently saved first', async ({ page }) => {
+        const rows = page.getByRole('list', { name: 'Saved events' }).getByRole('listitem')
+
+        await expect(page.getByText('3 saved events')).toBeVisible()
+        await expect(rows).toHaveCount(3)
+        await expect(rows.nth(0)).toContainText('Case Workshop')
+        await expect(rows.nth(1)).toContainText('Hwachae Night')
+        await expect(rows.nth(2)).toContainText('Open Play')
+    })
+
+    test('clicking a saved event opens its event page', async ({ page }) => {
+        await page.getByRole('link', { name: 'Hwachae Night' }).click()
+        await expect(page).toHaveURL('/events/kasa-hwachae-night')
+        await expect(page.getByRole('heading', { level: 1, name: 'Hwachae Night' })).toBeVisible()
+    })
+
+    test('unsaving removes the event, and the page shows a message once nothing is saved', async ({
+        page,
+    }) => {
+        const rows = page.getByRole('list', { name: 'Saved events' }).getByRole('listitem')
+
+        await page.getByRole('button', { name: 'Remove Hwachae Night from saved events' }).click()
+        await expect(rows).toHaveCount(2)
+        await expect(page.getByText('Removed from saved events')).toBeVisible()
+        await expect(page).toHaveURL('/saved')
+
+        await page.getByRole('button', { name: 'Remove Case Workshop from saved events' }).click()
+        await page.getByRole('button', { name: 'Remove Open Play from saved events' }).click()
+        await expect(page.getByRole('heading', { name: 'No saved events yet' })).toBeVisible()
+    })
 })
