@@ -36,14 +36,15 @@ tests/
 │   ├── studentStore.test.ts  DR-1, DR-2
 │   ├── uiStore.test.ts       Store side of DR-3, DR-4
 │   ├── selectors.test.ts     Calendar week + filter logic used by FR-2, FR-6
-│   └── seedData.test.ts      Seed data integrity
+│   ├── seedData.test.ts      Seed data integrity
+│   └── ics.test.ts           FR-5 (.ics calendar file contents)
 ├── utils/
 │   └── renderWithRouter.tsx  Renders the real routes in memory for unit tests
 └── e2e/
     ├── calendar.spec.ts      FR-1, FR-6, FR-10
     ├── clubs.spec.ts         FR-7
     ├── constraints.spec.ts   CR-1, CR-2, CR-3
-    ├── event-page.spec.ts    FR-5
+    ├── event-page.spec.ts    FR-5, event page details
     ├── filters.spec.ts       FR-2
     ├── navigation.spec.ts    FR-8, FR-9
     ├── persistence.spec.ts   DR-3, DR-4
@@ -68,11 +69,11 @@ tests/
 | FR-1  | Clicking an event in the week calendar overview takes the user to the event page                                                                                                       | Must-have    | An e2e (end-to-end) test that clicks an event and expects the event page to appear.                                                                          | [`e2e/calendar.spec.ts`](e2e/calendar.spec.ts)         | Placeholder |
 | FR-2  | Apply and clear filters on the side bar filters the events listed on the overview                                                                                                      | Must-have    | An e2e test that checks on different filters, checks that events on the calendar are filtered, then clears them and rechecks events.                         | [`e2e/filters.spec.ts`](e2e/filters.spec.ts)           | Placeholder |
 | FR-3  | Save an event from the week calendar overview; adds the event to the user's saved events list and appears in the saved tab                                                             | Must-have    | An e2e test that clicks save from the calendar page and expects the user's saved_events list to increases/decreases                                          | [`e2e/saved-events.spec.ts`](e2e/saved-events.spec.ts) | Placeholder |
-| FR-4  | Save/unsave an event from the event details page; adds the event to the user's saved events list and appears in the saved tab                                                          | Must-have    | An e2e test that clicks save/unsave from the event page and expects the user's saved_events list to increase/decrease.                                       | [`e2e/saved-events.spec.ts`](e2e/saved-events.spec.ts) | Placeholder |
-| FR-5  | Download an event from the event details page; a .ics file and download message pop-up is visible                                                                                      | Must-have    | An e2e test that downloads an event.                                                                                                                         | [`e2e/event-page.spec.ts`](e2e/event-page.spec.ts)     | Placeholder |
+| FR-4  | Save/unsave an event from the event details page; adds the event to the user's saved events list and appears in the saved tab                                                          | Must-have    | An e2e test that clicks save/unsave from the event page and expects the user's saved_events list to increase/decrease.                                       | [`e2e/saved-events.spec.ts`](e2e/saved-events.spec.ts) | Partial (Saved Events tab check waits for that page) |
+| FR-5  | Download an event from the event details page; a .ics file and download message pop-up is visible                                                                                      | Must-have    | An e2e test that downloads an event.                                                                                                                         | [`e2e/event-page.spec.ts`](e2e/event-page.spec.ts)     | Implemented |
 | FR-6  | Browse events on the calendar by either the arrows on either side of the week on the calendar or manually type in a date in which a month pop-up appears; scroll to look through a day | Must-have    | An e2e test that uses arrows to change the calendar week, and to use the pop up calendar to select a specific day/week.                                      | [`e2e/calendar.spec.ts`](e2e/calendar.spec.ts)         | Placeholder |
-| FR-7  | Follow/unfollow a club from the event details page and the club is now filterable on the overview through Following                                                                    | Must-have    | An e2e test that follows/unfollows clubs and checks that the user's following list increases/decreases and the filtering option increases/decreases as well. | [`e2e/clubs.spec.ts`](e2e/clubs.spec.ts)               | Placeholder |
-| FR-8  | Click on a clubs account from the event details page which takes the user to the club's profile                                                                                        | Must-have    | An e2e test that tests the navigation route.                                                                                                                 | [`e2e/navigation.spec.ts`](e2e/navigation.spec.ts)     | Placeholder |
+| FR-7  | Follow/unfollow a club from the event details page and the club is now filterable on the overview through Following                                                                    | Must-have    | An e2e test that follows/unfollows clubs and checks that the user's following list increases/decreases and the filtering option increases/decreases as well. | [`e2e/clubs.spec.ts`](e2e/clubs.spec.ts)               | Partial (Following filter check waits for the sidebar) |
+| FR-8  | Click on a clubs account from the event details page which takes the user to the club's profile                                                                                        | Must-have    | An e2e test that tests the navigation route.                                                                                                                 | [`e2e/navigation.spec.ts`](e2e/navigation.spec.ts)     | Implemented |
 | FR-9  | Pressing each icon on the navbar navigates to the respective page                                                                                                                      | Must-have    | An e2e test that tests navigation to each page via navbar.                                                                                                   | [`e2e/navigation.spec.ts`](e2e/navigation.spec.ts)     | Implemented |
 | FR-10 | Hovering over events in the calendar overview shows a preview pop-up of the event's graphic                                                                                            | Nice-To-Have | An e2e test that simulates hover behavior and expects a pop up component.                                                                                    | [`e2e/calendar.spec.ts`](e2e/calendar.spec.ts)         | Placeholder |
 
@@ -89,7 +90,7 @@ tests/
 
 | ID   | Requirement                                      | Priority  | How to Test (Part 4)                                                                 | Test File                                      | Status      |
 |------|--------------------------------------------------|-----------|--------------------------------------------------------------------------------------|------------------------------------------------|-------------|
-| IR-1 | All clickable UI components must have a tool tip | Must-have | e2e tests that simulate hover behavior on clickable components and expect a tooltip. | [`e2e/tooltips.spec.ts`](e2e/tooltips.spec.ts) | Partial (navbar implemented) |
+| IR-1 | All clickable UI components must have a tool tip | Must-have | e2e tests that simulate hover behavior on clickable components and expect a tooltip. | [`e2e/tooltips.spec.ts`](e2e/tooltips.spec.ts) | Partial (navbar, event page implemented) |
 
 ## Constraint Requirements
 
@@ -117,3 +118,5 @@ the interface runs.
 | Calendar selectors: week range, tag/club filter logic, week helpers | [`unit/selectors.test.ts`](unit/selectors.test.ts) | Implemented |
 | Seed data: unique ids, events reference real clubs, valid times | [`unit/seedData.test.ts`](unit/seedData.test.ts) | Implemented |
 | StudentStore edge cases: empty and corrupt localStorage | [`unit/studentStore.test.ts`](unit/studentStore.test.ts) | Implemented |
+| Event page shows the event's details, and a message for an unknown event | [`e2e/event-page.spec.ts`](e2e/event-page.spec.ts) | Implemented |
+| .ics calendar file: UTC times, escaping, line wrapping (supports FR-5) | [`unit/ics.test.ts`](unit/ics.test.ts) | Implemented |

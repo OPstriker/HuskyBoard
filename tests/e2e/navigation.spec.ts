@@ -1,9 +1,18 @@
 import { expect, test } from '@playwright/test'
 
-test.fixme('FR-8: clicking the club on an event page opens the club profile', async () => {
+test('FR-8: clicking the club on an event page opens the club profile', async ({ page }) => {
     // 1. Open an event page
+    await page.goto('/events/kasa-hwachae-night')
+
     // 2. Click the club name
+    await page
+        .getByRole('main')
+        .getByRole('link', { name: 'Korean American Student Association' })
+        .click()
+
     // 3. Expect the Club Profile page for that club
+    await expect(page).toHaveURL('/clubs/kasa')
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 })
 
 test('FR-9: each navbar icon navigates to its page', async ({ page }) => {

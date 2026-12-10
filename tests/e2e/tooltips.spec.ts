@@ -23,3 +23,38 @@ test('IR-1: navbar links show a tooltip on hover', async ({ page }) => {
         })
     }
 })
+
+test('IR-1: event page buttons and links show a tooltip on hover', async ({ page }) => {
+    await page.goto('/events/kasa-hwachae-night')
+    const main = page.getByRole('main')
+
+    const tooltips = [
+        {
+            control: main.getByRole('link', { name: 'All Campus Events' }),
+            text: 'Back to the All Campus Events calendar',
+        },
+        {
+            control: main.getByRole('link', { name: 'Korean American Student Association' }),
+            text: "View Korean American Student Association's profile",
+        },
+        {
+            control: main.getByRole('button', { name: 'Follow', exact: true }),
+            text: 'Follow Korean American Student Association',
+        },
+        {
+            control: main.getByRole('button', { name: 'Save', exact: true }),
+            text: 'Save this event',
+        },
+        {
+            control: main.getByRole('button', { name: 'Download (.ics)' }),
+            text: 'Download a calendar file',
+        },
+    ]
+
+    for (const { control, text } of tooltips) {
+        await test.step(`hover "${text}"`, async () => {
+            await control.hover()
+            await expect(page.getByRole('tooltip').filter({ hasText: text })).toBeVisible()
+        })
+    }
+})
