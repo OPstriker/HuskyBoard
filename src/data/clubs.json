@@ -2,56 +2,67 @@
   {
     "id": "kasa",
     "name": "Korean American Student Association",
-    "description": "A community celebrating Korean culture through food, games, dance and events."
+    "description": "A community celebrating Korean culture through food, games, dance and events.",
+    "logoUrl": "/clubs/kasa.jpg"
   },
   {
     "id": "nuts",
     "name": "Northeastern University Table Tennis",
-    "description": "Casual and competitive table tennis for all skill levels."
+    "description": "Casual and competitive table tennis for all skill levels.",
+    "logoUrl": "/clubs/nuts.jpg"
   },
   {
     "id": "nu-electric-racing",
     "name": "Northeastern Electric Racing",
-    "description": "Students designing and building an electric race car."
+    "description": "Students designing and building an electric race car.",
+    "logoUrl": "/clubs/nuer.jpg"
   },
   {
     "id": "neu-sigmas",
     "name": "Sigma Psi Zeta",
-    "description": "The Alpha Upsilon Chapter of Sigma Psi Zeta Sorority at Northeastern University, established March 21, 2021."
+    "description": "The Alpha Upsilon Chapter of Sigma Psi Zeta Sorority at Northeastern University, established March 21, 2021.",
+    "logoUrl": "/clubs/sigmas.jpg"
   },
   {
     "id": "kinematix",
     "name": "Kinematix Dance Troupe",
-    "description": "Premier hip hop dance team based in Boston, MA. Established in 2006 and host of the annual Funk'tion showcase."
+    "description": "Premier hip hop dance team based in Boston, MA. Established in 2006 and host of the annual Funk'tion showcase.",
+    "logoUrl": "/clubs/kinematix.jpg"
   },
   {
     "id": "case",
     "name": "CASE Northeastern",
-    "description": "Consulting and Advisory Student Experience, Northeastern's premier undergraduate consulting hub."
+    "description": "Consulting and Advisory Student Experience, Northeastern's premier undergraduate consulting hub.",
+    "logoUrl": "/clubs/case.jpg"
   },
   {
     "id": "hsg",
     "name": "Huntington Strategy Group",
-    "description": "A student strategy consultancy with a social impact edge. Excellence. Impact. Community."
+    "description": "A student strategy consultancy with a social impact edge. Excellence. Impact. Community.",
+    "logoUrl": "/clubs/hsg.jpg"
   },
   {
     "id": "eon",
     "name": "Eon Dance Troupe",
-    "description": "Promoting awareness of Asian culture/diversity and building a welcoming community through classical, ethnic, fusion, and modern dance."
+    "description": "Promoting awareness of Asian culture/diversity and building a welcoming community through classical, ethnic, fusion, and modern dance.",
+    "logoUrl": "/clubs/eon.jpg"
   },
   {
     "id": "akpsi",
     "name": "Alpha Kappa Psi",
-    "description": "A co-ed professional business fraternity developing members through workshops, information sessions and industry speakers."
+    "description": "A co-ed professional business fraternity developing members through workshops, information sessions and industry speakers.",
+    "logoUrl": "/clubs/akpsi.jpg"
   },
   {
     "id": "cheese-club",
     "name": "Cheese Club",
-    "description": "A club for cheese lovers, hosting catered events, tastings and collaborations with other clubs."
+    "description": "A club for cheese lovers, hosting catered events, tastings and collaborations with other clubs.",
+    "logoUrl": "/clubs/cheese.jpg"
   },
   {
     "id": "northeastern-cup",
     "name": "Council for University Programs",
-    "description": "Northeastern University's programming board, bringing events and entertainment to campus. Meetings are every Wednesday from 7-8 PM in Curry Student Center 333."
+    "description": "Northeastern University's programming board, bringing events and entertainment to campus. Meetings are every Wednesday from 7-8 PM in Curry Student Center 333.",
+    "logoUrl": "/clubs/cup.jpg"
   }
 ]
