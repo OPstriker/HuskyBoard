@@ -79,8 +79,12 @@ test.describe('Saved Events page', () => {
         await expect(rows.nth(2)).toContainText('Open Play')
     })
 
-    test('clicking a saved event opens its event page', async ({ page }) => {
-        await page.getByRole('link', { name: 'Hwachae Night' }).click()
+    test('clicking anywhere on a saved event opens its event page', async ({ page }) => {
+        // Click a blank spot on the row, away from the title, to check the whole row is clickable
+        await page
+            .getByRole('listitem')
+            .filter({ hasText: 'Hwachae Night' })
+            .click({ position: { x: 600, y: 30 } })
         await expect(page).toHaveURL('/events/kasa-hwachae-night')
         await expect(page.getByRole('heading', { level: 1, name: 'Hwachae Night' })).toBeVisible()
     })

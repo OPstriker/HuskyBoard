@@ -31,7 +31,7 @@ import { toaster } from '../utils/toaster'
 
 /**
  * Saved Events page: every event the student saved, most recently saved first.
- * Each row opens the event page, links to the club, and can be unsaved.
+ * Clicking a row opens the event page; the club name opens the club's profile.
  */
 export function SavedEventsPage() {
     const savedEvents = useStudentStore((s) => s.savedEvents)
@@ -133,19 +133,28 @@ function SavedEventRow({ event, club, onUnsave }: SavedEventRowProps) {
             </Avatar.Root>
 
             <Stack gap="1.5" flex="1" minW="0">
-                <Tooltip content={`View details for ${event.title}`}>
-                    <LinkOverlay asChild>
-                        <RouterLink to={eventPath(event.id)}>
-                            <Heading as="h2" size="md" letterSpacing="tight" lineClamp="2">
-                                {event.title}
-                            </Heading>
-                        </RouterLink>
-                    </LinkOverlay>
-                </Tooltip>
+                {/*
+                  The title's link covers the whole row, so the row opens the event page.
+                  The link itself stays inline, so its tooltip sits next to the title text
+                  instead of in the middle of the row.
+                */}
+                <Heading as="h2" size="md" letterSpacing="tight" lineClamp="2">
+                    <Tooltip
+                        content={`View details for ${event.title}`}
+                        positioning={{ placement: 'right' }}
+                    >
+                        <LinkOverlay asChild>
+                            <RouterLink to={eventPath(event.id)}>{event.title}</RouterLink>
+                        </LinkOverlay>
+                    </Tooltip>
+                </Heading>
 
                 {club ? (
                     <Box>
-                        <Tooltip content={`View ${club.name}'s profile`}>
+                        <Tooltip
+                            content={`View ${club.name}'s profile`}
+                            positioning={{ placement: 'right' }}
+                        >
                             <Link asChild fontSize="sm" fontWeight="semibold" color="fg">
                                 <RouterLink to={clubPath(club.id)}>{club.name}</RouterLink>
                             </Link>
@@ -168,7 +177,7 @@ function SavedEventRow({ event, club, onUnsave }: SavedEventRowProps) {
                 </Flex>
             </Stack>
 
-            {/* Sits above the row's link overlay so clicking it unsaves instead of navigating */}
+            {/* Sits above the row's link so clicking it unsaves instead of opening the event */}
             <Box position="relative" zIndex="1" flexShrink="0">
                 <Tooltip content="Remove from saved events">
                     <Button
