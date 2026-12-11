@@ -29,3 +29,21 @@ export function selectVisibleEvents(events: CampusEvent[], filters: EventFilters
 export function selectAllTags(events: CampusEvent[]): string[] {
     return [...new Set(events.flatMap((e) => e.tags))].sort((a, b) => a.localeCompare(b))
 }
+
+/** An event has passed once its end time is before `now`. */
+export function isEventPast(event: CampusEvent, now: Date): boolean {
+    return new Date(event.end).getTime() < now.getTime()
+}
+
+/**
+ * A club's events for its profile page: upcoming events first (soonest first),
+ * then past events (most recent first). An event happening right now counts as upcoming.
+ */
+export function selectClubEvents(events: CampusEvent[], clubId: string, now: Date): CampusEvent[] {
+    const byStart = (a: CampusEvent, b: CampusEvent) =>
+        new Date(a.start).getTime() - new Date(b.start).getTime()
+    const clubEvents = events.filter((e) => e.clubId === clubId)
+    const upcoming = clubEvents.filter((e) => !isEventPast(e, now)).sort(byStart)
+    const past = clubEvents.filter((e) => isEventPast(e, now)).sort((a, b) => byStart(b, a))
+    return [...upcoming, ...past]
+}
