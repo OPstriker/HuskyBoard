@@ -1,9 +1,9 @@
 import {
     Avatar,
-    Badge,
     Box,
     Button,
     Center,
+    Collapsible,
     Flex,
     Heading,
     HStack,
@@ -14,18 +14,12 @@ import {
     Text,
 } from '@chakra-ui/react'
 import { useState } from 'react'
-import { PiArrowLeft, PiCalendarBlank, PiMapPin } from 'react-icons/pi'
+import { PiArrowLeft, PiCalendarBlank, PiCaretRight, PiMapPin } from 'react-icons/pi'
 import { Link as RouterLink, useLocation, useNavigate, useParams } from 'react-router'
 import { FollowClubButton } from '../components/FollowClubButton'
 import { Tooltip } from '../components/Tooltip'
 import { eventPath, ROUTES } from '../routes/paths'
-import {
-    isEventPast,
-    selectClubById,
-    selectClubEvents,
-    useClubStore,
-    useEventStore,
-} from '../stores'
+import { selectClubById, selectClubEventGroups, useClubStore, useEventStore } from '../stores'
 import type { CampusEvent } from '../types'
 import { formatFullDate, formatTimeRange } from '../utils/calendar'
 
@@ -45,7 +39,8 @@ export function ClubProfilePage() {
         return <ClubNotFound />
     }
 
-    const clubEvents = selectClubEvents(events, club.id, now)
+    const { upcoming, past } = selectClubEventGroups(events, club.id, now)
+    const hasEvents = upcoming.length > 0 || past.length > 0
 
     return (
         <Stack gap="8">
@@ -81,38 +76,92 @@ export function ClubProfilePage() {
                 </Box>
             </Flex>
 
-            {/* The club's events: upcoming first, then past */}
+            {/* Upcoming events are always shown; past events are tucked into a disclosure */}
             <Stack gap="4">
                 <Heading as="h2" size="xl" letterSpacing="tight">
-                    Events
+                    Upcoming events
                 </Heading>
 
-                {clubEvents.length === 0 ? (
+                {!hasEvents ? (
                     <NoEvents />
+                ) : upcoming.length === 0 ? (
+                    <Text color="fg.muted">No upcoming events.</Text>
                 ) : (
-                    <Stack
-                        as="ul"
-                        aria-label={`${club.name} events`}
-                        gap="0"
-                        listStyleType="none"
-                        rounded="3xl"
-                        borderWidth="1px"
-                        borderColor="border"
-                        bg="bg"
-                        shadow="sm"
-                        overflow="hidden"
-                    >
-                        {clubEvents.map((event) => (
-                            <ClubEventRow
-                                key={event.id}
-                                event={event}
-                                isPast={isEventPast(event, now)}
-                            />
-                        ))}
-                    </Stack>
+                    <ClubEventList
+                        events={upcoming}
+                        aria-label={`${club.name} upcoming events`}
+                    />
+                )}
+
+                {past.length > 0 && (
+                    <PastEvents events={past} aria-label={`${club.name} past events`} />
                 )}
             </Stack>
         </Stack>
+    )
+}
+
+interface ClubEventListProps {
+    events: CampusEvent[]
+    'aria-label': string
+    isPast?: boolean
+}
+
+/** The rounded card of event rows used for both upcoming and past events. */
+function ClubEventList({ events, 'aria-label': ariaLabel, isPast = false }: ClubEventListProps) {
+    return (
+        <Stack
+            as="ul"
+            aria-label={ariaLabel}
+            gap="0"
+            listStyleType="none"
+            rounded="3xl"
+            borderWidth="1px"
+            borderColor="border"
+            bg="bg"
+            shadow="sm"
+            overflow="hidden"
+        >
+            {events.map((event) => (
+                <ClubEventRow key={event.id} event={event} isPast={isPast} />
+            ))}
+        </Stack>
+    )
+}
+
+/**
+ * Past events, hidden until the student opens them. The rows aren't rendered
+ * at all while closed (lazyMount + unmountOnExit).
+ */
+function PastEvents({ events, 'aria-label': ariaLabel }: ClubEventListProps) {
+    const [open, setOpen] = useState(false)
+
+    return (
+        <Collapsible.Root
+            open={open}
+            onOpenChange={(details) => setOpen(details.open)}
+            lazyMount
+            unmountOnExit
+        >
+            <Tooltip content={open ? 'Hide past events' : 'Show past events'}>
+                <Collapsible.Trigger asChild>
+                    <Button variant="ghost" size="sm" rounded="full" color="fg.muted" ms="-3">
+                        <Collapsible.Indicator
+                            display="inline-flex"
+                            transition="transform 0.2s"
+                            _open={{ transform: 'rotate(90deg)' }}
+                        >
+                            <PiCaretRight aria-hidden />
+                        </Collapsible.Indicator>
+                        Past events ({events.length})
+                    </Button>
+                </Collapsible.Trigger>
+            </Tooltip>
+
+            <Collapsible.Content pt="3">
+                <ClubEventList events={events} aria-label={ariaLabel} isPast />
+            </Collapsible.Content>
+        </Collapsible.Root>
     )
 }
 
@@ -163,7 +212,7 @@ interface ClubEventRowProps {
     isPast: boolean
 }
 
-/** One event in the sketch's layout: status, name and description on the left, date and time on the right. */
+/** One event in the sketch's layout: name and description on the left, date and time on the right. */
 function ClubEventRow({ event, isPast }: ClubEventRowProps) {
     return (
         <LinkBox
@@ -179,10 +228,14 @@ function ClubEventRow({ event, isPast }: ClubEventRowProps) {
             _hover={{ bg: 'bg.subtle' }}
         >
             <Stack gap="2" flex="1" minW="0">
-                <StatusPill isPast={isPast} />
-
                 {/* The title's link covers the whole row, so clicking anywhere opens the event */}
-                <Heading as="h3" size="md" letterSpacing="tight" lineClamp="2">
+                <Heading
+                    as="h3"
+                    size="md"
+                    letterSpacing="tight"
+                    lineClamp="2"
+                    color={isPast ? 'fg.muted' : undefined}
+                >
                     <Tooltip
                         content={`View details for ${event.title}`}
                         positioning={{ placement: 'right' }}
@@ -210,22 +263,6 @@ function ClubEventRow({ event, isPast }: ClubEventRowProps) {
                 <Text color="fg.muted">{formatTimeRange(event.start, event.end)}</Text>
             </Stack>
         </LinkBox>
-    )
-}
-
-/** Green "Upcoming" or red "Past" pill. The word is there too, so it doesn't rely on color alone. */
-function StatusPill({ isPast }: { isPast: boolean }) {
-    return (
-        <Badge
-            colorPalette={isPast ? 'red' : 'green'}
-            variant="subtle"
-            rounded="full"
-            px="2.5"
-            w="fit-content"
-        >
-            <Box boxSize="2" rounded="full" bg="colorPalette.solid" aria-hidden />
-            {isPast ? 'Past' : 'Upcoming'}
-        </Badge>
     )
 }
 

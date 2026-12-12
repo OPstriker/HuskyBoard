@@ -120,4 +120,5 @@ the interface runs.
 | StudentStore edge cases: empty and corrupt localStorage | [`unit/studentStore.test.ts`](unit/studentStore.test.ts) | Implemented |
 | Event page shows the event's details, and a message for an unknown event | [`e2e/event-page.spec.ts`](e2e/event-page.spec.ts) | Implemented |
 | Browse Clubs page: club cards, fuzzy search, followed clubs sidebar, navigation | [`e2e/clubs.spec.ts`](e2e/clubs.spec.ts) | Implemented |
+| Club Profile: upcoming events shown, past events in a disclosure closed by default | [`unit/clubProfile.test.tsx`](unit/clubProfile.test.tsx), [`e2e/clubs.spec.ts`](e2e/clubs.spec.ts) | Implemented |
 | .ics calendar file: UTC times, escaping, line wrapping (supports FR-5) | [`unit/ics.test.ts`](unit/ics.test.ts) | Implemented |

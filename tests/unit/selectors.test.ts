@@ -1,7 +1,7 @@
 import {
     isEventPast,
     selectAllTags,
-    selectClubEvents,
+    selectClubEventGroups,
     selectVisibleEvents,
 } from '../../src/stores/selectors'
 import type { CampusEvent } from '../../src/types'
@@ -82,10 +82,10 @@ describe('week helpers', () => {
     })
 })
 
-describe('selectClubEvents', () => {
+describe('selectClubEventGroups', () => {
     const now = new Date(2026, 11, 4, 12) // Fri Dec 4 2026, noon
 
-    it('lists upcoming events soonest first, then past events newest first', () => {
+    it('splits a club’s events into upcoming (soonest first) and past (newest first)', () => {
         const list = [
             event('past-old', new Date(2026, 10, 20, 18), 'kasa', []),
             event('upcoming-late', new Date(2026, 11, 20, 18), 'kasa', []),
@@ -93,16 +93,26 @@ describe('selectClubEvents', () => {
             event('upcoming-soon', new Date(2026, 11, 9, 18), 'kasa', []),
             event('other-club', new Date(2026, 11, 10, 18), 'nuts', []),
         ]
-        expect(ids(selectClubEvents(list, 'kasa', now))).toEqual([
-            'upcoming-soon',
-            'upcoming-late',
-            'past-recent',
-            'past-old',
-        ])
+        const { upcoming, past } = selectClubEventGroups(list, 'kasa', now)
+        expect(ids(upcoming)).toEqual(['upcoming-soon', 'upcoming-late'])
+        expect(ids(past)).toEqual(['past-recent', 'past-old'])
     })
 
-    it('returns an empty list for a club with no events', () => {
-        expect(selectClubEvents(events, 'no-such-club', now)).toEqual([])
+    it('counts an event that is still happening as upcoming', () => {
+        const inProgress: CampusEvent = {
+            ...event('in-progress', new Date(2026, 11, 4, 11), 'kasa', []),
+            end: new Date(2026, 11, 4, 13).toISOString(),
+        }
+        const { upcoming, past } = selectClubEventGroups([inProgress], 'kasa', now)
+        expect(ids(upcoming)).toEqual(['in-progress'])
+        expect(past).toEqual([])
+    })
+
+    it('returns two empty lists for a club with no events', () => {
+        expect(selectClubEventGroups(events, 'no-such-club', now)).toEqual({
+            upcoming: [],
+            past: [],
+        })
     })
 })
 
