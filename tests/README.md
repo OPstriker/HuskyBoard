@@ -90,7 +90,7 @@ tests/
 
 | ID   | Requirement                                      | Priority  | How to Test (Part 4)                                                                 | Test File                                      | Status      |
 |------|--------------------------------------------------|-----------|--------------------------------------------------------------------------------------|------------------------------------------------|-------------|
-| IR-1 | All clickable UI components must have a tool tip | Must-have | e2e tests that simulate hover behavior on clickable components and expect a tooltip. | [`e2e/tooltips.spec.ts`](e2e/tooltips.spec.ts) | Partial (navbar, event page, Saved Events implemented) |
+| IR-1 | All clickable UI components must have a tool tip | Must-have | e2e tests that simulate hover behavior on clickable components and expect a tooltip. | [`e2e/tooltips.spec.ts`](e2e/tooltips.spec.ts) | Partial (navbar, event page, browse clubs, Saved Events implemented) |
 
 ## Constraint Requirements
 
@@ -119,4 +119,5 @@ the interface runs.
 | Seed data: unique ids, events reference real clubs, valid times | [`unit/seedData.test.ts`](unit/seedData.test.ts) | Implemented |
 | StudentStore edge cases: empty and corrupt localStorage | [`unit/studentStore.test.ts`](unit/studentStore.test.ts) | Implemented |
 | Event page shows the event's details, and a message for an unknown event | [`e2e/event-page.spec.ts`](e2e/event-page.spec.ts) | Implemented |
+| Browse Clubs page: club cards, fuzzy search, followed clubs sidebar, navigation | [`e2e/clubs.spec.ts`](e2e/clubs.spec.ts) | Implemented |
 | .ics calendar file: UTC times, escaping, line wrapping (supports FR-5) | [`unit/ics.test.ts`](unit/ics.test.ts) | Implemented |

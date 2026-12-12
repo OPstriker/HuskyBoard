@@ -56,7 +56,7 @@ test.describe('Saved Events page', () => {
                 JSON.stringify({
                     state: {
                         savedEvents: [
-                            { eventId: 'nuts-open-play', savedAt: '2026-12-01T10:00:00.000Z' },
+                            { eventId: 'nuts-secret-santa', savedAt: '2026-12-01T10:00:00.000Z' },
                             { eventId: 'kasa-hwachae-night', savedAt: '2026-12-02T10:00:00.000Z' },
                             { eventId: 'hsg-case-workshop', savedAt: '2026-12-03T10:00:00.000Z' },
                         ],
@@ -76,7 +76,7 @@ test.describe('Saved Events page', () => {
         await expect(rows).toHaveCount(3)
         await expect(rows.nth(0)).toContainText('Case Workshop')
         await expect(rows.nth(1)).toContainText('Hwachae Night')
-        await expect(rows.nth(2)).toContainText('Open Play')
+        await expect(rows.nth(2)).toContainText('Secret Santa Gift Reveal and Cookie Decorating')
     })
 
     test('clicking anywhere on a saved event opens its event page', async ({ page }) => {
@@ -100,7 +100,11 @@ test.describe('Saved Events page', () => {
         await expect(page).toHaveURL('/saved')
 
         await page.getByRole('button', { name: 'Remove Case Workshop from saved events' }).click()
-        await page.getByRole('button', { name: 'Remove Open Play from saved events' }).click()
+        await page
+            .getByRole('button', {
+                name: 'Remove Secret Santa Gift Reveal and Cookie Decorating from saved events',
+            })
+            .click()
         await expect(page.getByRole('heading', { name: 'No saved events yet' })).toBeVisible()
     })
 })

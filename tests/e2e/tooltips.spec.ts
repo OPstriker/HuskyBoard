@@ -59,6 +59,29 @@ test('IR-1: event page buttons and links show a tooltip on hover', async ({ page
     }
 })
 
+test('IR-1: browse clubs page buttons and links show a tooltip on hover', async ({ page }) => {
+    await page.goto('/clubs')
+    const main = page.getByRole('main')
+    const sidebar = main.getByRole('complementary', { name: 'Followed Clubs' })
+
+    // Club card
+    const followButton = main.getByRole('button', { name: 'Follow Cheese Club' })
+    await followButton.hover()
+    await expect(page.getByRole('tooltip').filter({ hasText: 'Follow Cheese Club' })).toBeVisible()
+
+    // Followed clubs sidebar
+    await followButton.click()
+    await sidebar.getByRole('button', { name: 'Unfollow Cheese Club' }).hover()
+    await expect(
+        page.getByRole('tooltip').filter({ hasText: 'Unfollow Cheese Club' }),
+    ).toBeVisible()
+
+    // Search controls
+    await main.getByRole('searchbox', { name: 'Search clubs' }).fill('zzzzzz')
+    await main.getByRole('button', { name: 'Clear search' }).hover()
+    await expect(page.getByRole('tooltip').filter({ hasText: 'Clear search' })).toBeVisible()
+})
+
 test('IR-1: Saved Events page buttons and links show a tooltip on hover', async ({ page }) => {
     await page.addInitScript(() => {
         localStorage.setItem(

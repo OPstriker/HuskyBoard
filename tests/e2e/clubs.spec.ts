@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import clubsSeed from '../../src/data/clubs.json' with { type: 'json' }
 
 test('FR-7: Follow/Following on the event page updates the followed clubs list', async ({
     page,
@@ -33,4 +34,103 @@ test.fixme('FR-7: a club followed from the event page shows up in the Following 
     // 2. Go to Home and expect the club listed under the Following filter.
     // 3. Apply the Following filter and expect only that club's events to show on calendar.
     // 4. Return to the event and click Following and expect the club removed from the filter.
+})
+
+test('Browse Clubs page renders all club cards and an empty followed sidebar', async ({ page }) => {
+    await page.goto('/clubs')
+    const main = page.getByRole('main')
+
+    await expect(main.getByRole('heading', { level: 1, name: 'Browse Clubs' })).toBeVisible()
+
+    const sidebar = main.getByRole('complementary', { name: 'Followed Clubs' })
+    await expect(sidebar.getByText(/aren't following any clubs yet/i)).toBeVisible()
+
+    const clubList = main.getByRole('list', { name: 'Clubs' })
+    await expect(clubList.getByRole('listitem')).toHaveCount(clubsSeed.length)
+
+    for (const club of clubsSeed) {
+        await expect(clubList.getByRole('link', { name: club.name })).toBeVisible()
+        await expect(clubList.getByText(club.description)).toBeVisible()
+    }
+})
+
+test('Browse Clubs page filters clubs with fuzzy search and clears with Escape', async ({
+    page,
+}) => {
+    await page.goto('/clubs')
+    const main = page.getByRole('main')
+    const searchbox = main.getByRole('searchbox', { name: 'Search clubs' })
+    const clubList = main.getByRole('list', { name: 'Clubs' })
+
+    // Typo tolerance
+    await searchbox.fill('chese')
+    await expect(clubList.getByRole('link', { name: 'Cheese Club' })).toBeVisible()
+    await expect(main.getByRole('status')).toContainText(/matching "chese"/i)
+
+    // Acronym search
+    await searchbox.fill('ner')
+    await expect(clubList.getByRole('link', { name: 'Northeastern Electric Racing' })).toBeVisible()
+
+    // Clear with Escape key
+    await searchbox.press('Escape')
+    await expect(searchbox).toHaveValue('')
+    await expect(clubList.getByRole('listitem')).toHaveCount(clubsSeed.length)
+})
+
+test('Browse Clubs page shows empty state and resets on Show all clubs', async ({ page }) => {
+    await page.goto('/clubs')
+    const main = page.getByRole('main')
+    const searchbox = main.getByRole('searchbox', { name: 'Search clubs' })
+
+    await searchbox.fill('zzzzzz')
+    await expect(main.getByText(/no clubs matched/i)).toBeVisible()
+
+    await main.getByRole('button', { name: 'Show all clubs' }).click()
+    await expect(searchbox).toHaveValue('')
+    await expect(searchbox).toBeFocused()
+    await expect(main.getByRole('list', { name: 'Clubs' }).getByRole('listitem')).toHaveCount(
+        clubsSeed.length,
+    )
+})
+
+test('Browse Clubs sidebar lists already-followed clubs and syncs follow/unfollow', async ({
+    page,
+}) => {
+    // Follow a club from an event page first
+    await page.goto('/events/kasa-hwachae-night')
+    await page.getByRole('button', { name: 'Follow', exact: true }).click()
+
+    // Navigate to Browse Clubs and verify KASA appears in the Followed Clubs sidebar
+    await page.goto('/clubs')
+    const main = page.getByRole('main')
+    const sidebar = main.getByRole('complementary', { name: 'Followed Clubs' })
+    await expect(
+        sidebar.getByRole('link', { name: 'Korean American Student Association' }),
+    ).toBeVisible()
+
+    // Follow Cheese Club
+    const followCheese = main.getByRole('button', { name: 'Follow Cheese Club' })
+    await expect(followCheese).toHaveAttribute('aria-pressed', 'false')
+    await followCheese.click()
+    await expect(sidebar.getByRole('link', { name: 'Cheese Club' })).toBeVisible()
+
+    // Unfollow KASA
+    await sidebar
+        .getByRole('button', { name: 'Unfollow Korean American Student Association' })
+        .click()
+    await expect(
+        sidebar.getByRole('link', { name: 'Korean American Student Association' }),
+    ).toBeHidden()
+    await expect(
+        main.getByRole('button', { name: 'Follow Korean American Student Association' }),
+    ).toHaveAttribute('aria-pressed', 'false')
+})
+
+test('Browse Clubs page navigates to club profile when clicking a club card', async ({ page }) => {
+    await page.goto('/clubs')
+    const clubList = page.getByRole('main').getByRole('list', { name: 'Clubs' })
+
+    await clubList.getByRole('link', { name: 'Cheese Club' }).click()
+    await expect(page).toHaveURL('/clubs/cheese-club')
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 })
