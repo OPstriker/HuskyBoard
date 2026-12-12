@@ -97,8 +97,8 @@ tests/
 | ID   | Requirement                                                                        | Priority  | How to Test (Part 4)                                                            | Test File                                            | Status      |
 |------|------------------------------------------------------------------------------------|-----------|---------------------------------------------------------------------------------|------------------------------------------------------|-------------|
 | CR-1 | The interface must load and run entirely client-side, with no server required      | Must-have | This constraint is inherent to our tech stack, so we don't need to add tests.   | [`e2e/constraints.spec.ts`](e2e/constraints.spec.ts) | Implemented |
-| CR-2 | Application doesn't support mobile viewport                                        | Must-have | An end-to-end test that expects a warning/error when the viewport is too small. | [`e2e/constraints.spec.ts`](e2e/constraints.spec.ts) | Placeholder |
-| CR-3 | The system must not require user account creation, there is no authentication flow | Must-have | Run our end-to-end tests with clean cookies and local storage.                  | [`e2e/constraints.spec.ts`](e2e/constraints.spec.ts) | Placeholder |
+| CR-2 | Calendar component doesn't support mobile viewport                                 | Must-have | An end-to-end test that expects a warning/error when the viewport is too small. | [`e2e/constraints.spec.ts`](e2e/constraints.spec.ts) | Implemented |
+| CR-3 | The system must not require user account creation, there is no authentication flow | Must-have | Run our end-to-end tests with clean cookies and local storage.                  | [`e2e/constraints.spec.ts`](e2e/constraints.spec.ts) | Implemented |
 
 **Note on CR-1:** Although Part 4 states that this constraint does not need a test, we added
 one. It loads the built interface and checks that every network request goes to the app's
