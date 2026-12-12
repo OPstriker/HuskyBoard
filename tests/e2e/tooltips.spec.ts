@@ -10,53 +10,50 @@ test('IR-1: navbar links show a tooltip on hover', async ({ page }) => {
     await page.goto('/')
     const nav = page.getByRole('navigation', { name: 'Main' })
 
-    const tooltips = [
-        { link: 'Home', text: 'All Campus Events calendar' },
-        { link: 'Browse Clubs', text: 'Search and follow clubs' },
-        { link: 'Saved Events', text: 'Events you have saved' },
-    ]
+    await nav.getByRole('link', { name: 'Home' }).hover()
+    await expect(
+        page.getByRole('tooltip').filter({ hasText: 'All Campus Events calendar' }),
+    ).toBeVisible()
 
-    for (const { link, text } of tooltips) {
-        await test.step(`hover ${link}`, async () => {
-            await nav.getByRole('link', { name: link }).hover()
-            await expect(page.getByRole('tooltip').filter({ hasText: text })).toBeVisible()
-        })
-    }
+    await nav.getByRole('link', { name: 'Browse Clubs' }).hover()
+    await expect(
+        page.getByRole('tooltip').filter({ hasText: 'Search and follow clubs' }),
+    ).toBeVisible()
+
+    await nav.getByRole('link', { name: 'Saved Events' }).hover()
+    await expect(
+        page.getByRole('tooltip').filter({ hasText: 'Events you have saved' }),
+    ).toBeVisible()
 })
 
 test('IR-1: event page buttons and links show a tooltip on hover', async ({ page }) => {
     await page.goto('/events/kasa-hwachae-night')
     const main = page.getByRole('main')
 
-    const tooltips = [
-        {
-            control: main.getByRole('link', { name: 'All Campus Events' }),
-            text: 'Back to the All Campus Events calendar',
-        },
-        {
-            control: main.getByRole('link', { name: 'Korean American Student Association' }),
-            text: "View Korean American Student Association's profile",
-        },
-        {
-            control: main.getByRole('button', { name: 'Follow', exact: true }),
-            text: 'Follow Korean American Student Association',
-        },
-        {
-            control: main.getByRole('button', { name: 'Save', exact: true }),
-            text: 'Save this event',
-        },
-        {
-            control: main.getByRole('button', { name: 'Download (.ics)' }),
-            text: 'Download a calendar file',
-        },
-    ]
+    await main.getByRole('link', { name: 'All Campus Events' }).hover()
+    await expect(
+        page.getByRole('tooltip').filter({ hasText: 'Back to the All Campus Events calendar' }),
+    ).toBeVisible()
 
-    for (const { control, text } of tooltips) {
-        await test.step(`hover "${text}"`, async () => {
-            await control.hover()
-            await expect(page.getByRole('tooltip').filter({ hasText: text })).toBeVisible()
-        })
-    }
+    await main.getByRole('link', { name: 'Korean American Student Association' }).hover()
+    await expect(
+        page
+            .getByRole('tooltip')
+            .filter({ hasText: "View Korean American Student Association's profile" }),
+    ).toBeVisible()
+
+    await main.getByRole('button', { name: 'Follow', exact: true }).hover()
+    await expect(
+        page.getByRole('tooltip').filter({ hasText: 'Follow Korean American Student Association' }),
+    ).toBeVisible()
+
+    await main.getByRole('button', { name: 'Save', exact: true }).hover()
+    await expect(page.getByRole('tooltip').filter({ hasText: 'Save this event' })).toBeVisible()
+
+    await main.getByRole('button', { name: 'Download (.ics)' }).hover()
+    await expect(
+        page.getByRole('tooltip').filter({ hasText: 'Download a calendar file' }),
+    ).toBeVisible()
 })
 
 test('IR-1: browse clubs page buttons and links show a tooltip on hover', async ({ page }) => {
@@ -80,6 +77,51 @@ test('IR-1: browse clubs page buttons and links show a tooltip on hover', async 
     await main.getByRole('searchbox', { name: 'Search clubs' }).fill('zzzzzz')
     await main.getByRole('button', { name: 'Clear search' }).hover()
     await expect(page.getByRole('tooltip').filter({ hasText: 'Clear search' })).toBeVisible()
+})
+
+test('IR-1: home page filter sidebar controls show a tooltip on hover', async ({ page }) => {
+    await page.goto('/')
+    const main = page.getByRole('main')
+    const sidebar = main.getByRole('complementary', { name: 'Filters' })
+
+    await sidebar.getByRole('link', { name: 'Browse clubs' }).hover()
+    await expect(
+        page.getByRole('tooltip').filter({ hasText: 'Search and follow clubs' }),
+    ).toBeVisible()
+
+    await sidebar.getByRole('button', { name: 'Collapse Following filters' }).hover()
+    await expect(page.getByRole('tooltip').filter({ hasText: 'Collapse Following' })).toBeVisible()
+
+    await sidebar.locator('label', { hasText: /^Tags$/ }).hover()
+    await expect(page.getByRole('tooltip').filter({ hasText: 'Select all tags' })).toBeVisible()
+
+    await sidebar.getByRole('button', { name: 'Collapse Tags filters' }).hover()
+    await expect(page.getByRole('tooltip').filter({ hasText: 'Collapse Tags' })).toBeVisible()
+
+    await sidebar.locator('label', { hasText: /^Food$/ }).hover()
+    await expect(page.getByRole('tooltip').filter({ hasText: 'Filter by Food' })).toBeVisible()
+
+    // Apply a tag filter and verify Clear all tooltip
+    await sidebar.locator('label', { hasText: /^Food$/ }).click()
+    await sidebar.getByRole('button', { name: 'Clear all' }).hover()
+    await expect(
+        page.getByRole('tooltip').filter({ hasText: 'Clear all active filters' }),
+    ).toBeVisible()
+
+    // Follow a club and verify Following parent + club item tooltips
+    await page.goto('/clubs')
+    await page.getByRole('button', { name: 'Follow Cheese Club' }).click()
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Home' }).click()
+
+    await sidebar.locator('label', { hasText: /^Following$/ }).hover()
+    await expect(
+        page.getByRole('tooltip').filter({ hasText: 'Select all followed clubs' }),
+    ).toBeVisible()
+
+    await sidebar.locator('label', { hasText: 'Cheese Club' }).hover()
+    await expect(
+        page.getByRole('tooltip').filter({ hasText: 'Filter by Cheese Club' }),
+    ).toBeVisible()
 })
 
 test('IR-1: Saved Events page buttons and links show a tooltip on hover', async ({ page }) => {

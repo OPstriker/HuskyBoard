@@ -4,6 +4,7 @@ import { Link as RouterLink } from 'react-router'
 import { eventPath } from '../routes/paths'
 import type { CampusEvent } from '../types'
 import { formatTimeRange } from '../utils/calendar'
+import { EventPreviewTooltip } from './EventPreviewTooltip'
 import { Tooltip } from './Tooltip'
 
 const MAX_VISIBLE_TAGS = 2
@@ -30,7 +31,7 @@ export function EventCard({ event, clubName, isSaved, onToggleSaved }: EventCard
             transition="background-color 0.15s, border-color 0.15s"
             _hover={{ bg: 'bg.subtle', borderColor: 'border.emphasized' }}
         >
-            <Tooltip content={`View details for ${event.title}`}>
+            <EventPreviewTooltip event={event} clubName={clubName}>
                 <Link
                     asChild
                     display="block"
@@ -89,7 +90,7 @@ export function EventCard({ event, clubName, isSaved, onToggleSaved }: EventCard
                         )}
                     </RouterLink>
                 </Link>
-            </Tooltip>
+            </EventPreviewTooltip>
 
             <Box position="absolute" top="1.5" right="1.5">
                 <Tooltip content={isSaved ? 'Remove from saved events' : 'Save event'}>

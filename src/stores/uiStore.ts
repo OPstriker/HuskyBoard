@@ -15,6 +15,8 @@ export interface UiState {
     goToDate: (date: Date) => void
     toggleTag: (tag: string) => void
     toggleClub: (clubId: string) => void
+    setActiveTags: (tags: string[]) => void
+    setActiveClubIds: (clubIds: string[]) => void
     clearFilters: () => void
 }
 
@@ -36,6 +38,8 @@ export const createUiStore = (now: () => Date = () => new Date()) =>
         goToDate: (date) => set({ weekStart: startOfWeek(date) }),
         toggleTag: (tag) => set((s) => ({ activeTags: toggle(s.activeTags, tag) })),
         toggleClub: (clubId) => set((s) => ({ activeClubIds: toggle(s.activeClubIds, clubId) })),
+        setActiveTags: (tags) => set({ activeTags: [...new Set(tags)] }),
+        setActiveClubIds: (clubIds) => set({ activeClubIds: [...new Set(clubIds)] }),
         clearFilters: () => set({ activeTags: [], activeClubIds: [] }),
     }))
 

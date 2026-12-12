@@ -47,9 +47,19 @@ const NAV_ITEMS: NavItem[] = [
 /** The top navigation bar shown on every page (via DefaultLayout). */
 export function Navbar() {
     return (
-        <Box as="header" position="sticky" top="0" zIndex="sticky" bg="bg" borderBottomWidth="1px">
+        <Box
+            as="header"
+            position="sticky"
+            top="0"
+            zIndex="sticky"
+            h="72px"
+            display="flex"
+            alignItems="center"
+            bg="bg"
+            borderBottomWidth="1px"
+        >
             <nav aria-label="Main">
-                <HStack as="ul" gap="1" px="4" py="2" listStyleType="none">
+                <HStack as="ul" gap="1" px="4" listStyleType="none">
                     {NAV_ITEMS.map((item) => (
                         <li key={item.to}>
                             <NavItemLink item={item} />
@@ -85,7 +95,11 @@ function NavItemLink({ item }: { item: NavItem }) {
                     {({ isActive }) => (
                         <>
                             <Icon boxSize="7">
-                                {isActive ? <FilledIcon aria-hidden /> : <OutlineIcon aria-hidden />}
+                                {isActive ? (
+                                    <FilledIcon aria-hidden />
+                                ) : (
+                                    <OutlineIcon aria-hidden />
+                                )}
                             </Icon>
                             <Text as="span" fontSize="xs">
                                 {label}
