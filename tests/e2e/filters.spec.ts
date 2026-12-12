@@ -70,3 +70,23 @@ test('FR-2: zero-match filter shows empty notice and Tags select-all/collapse co
     await sidebar.getByRole('button', { name: 'Expand Tags filters' }).click()
     await expect(sidebar.getByRole('list', { name: 'Tag filters' })).toBeVisible()
 })
+
+test('FR-2: turning filters on and off does not shift the sidebar', async ({ page }) => {
+    await page.clock.setFixedTime(FIXED_DATE)
+    await page.goto('/')
+
+    const sidebar = page.getByRole('main').getByRole('complementary', { name: 'Filters' })
+    const tagList = sidebar.getByRole('list', { name: 'Tag filters' })
+    const tagListTop = async () => (await tagList.boundingBox())?.y
+
+    const before = await tagListTop()
+
+    // Turning on a filter shows the active-filter count and "Clear all" in the header
+    await sidebar.locator('label', { hasText: /^Food$/ }).click()
+    await expect(sidebar.getByRole('button', { name: 'Clear all' })).toBeVisible()
+    expect(await tagListTop()).toBe(before)
+
+    await sidebar.getByRole('button', { name: 'Clear all' }).click()
+    await expect(sidebar.getByRole('button', { name: 'Clear all' })).toBeHidden()
+    expect(await tagListTop()).toBe(before)
+})
