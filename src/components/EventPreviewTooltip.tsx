@@ -1,5 +1,4 @@
 import {
-    Badge,
     Box,
     Flex,
     HStack,
@@ -11,12 +10,13 @@ import {
     Tooltip as ChakraTooltip,
 } from '@chakra-ui/react'
 import type { ReactNode } from 'react'
-import { PiCalendarBlank, PiMapPin } from 'react-icons/pi'
+import { TbCalendar, TbMapPin } from 'react-icons/tb'
 import { Link as RouterLink } from 'react-router'
 import { eventPath } from '../routes/paths'
 import type { CampusEvent } from '../types'
 import { formatTimeRange } from '../utils/calendar'
 import { EventPoster } from './EventPoster'
+import { TagBadge } from './TagBadge'
 
 export interface EventPreviewTooltipProps {
     event: CampusEvent
@@ -52,7 +52,9 @@ export function EventPreviewTooltip({ event, clubName, children }: EventPreviewT
             unmountOnExit
             positioning={{
                 placement: 'right-start',
-                flip: ['left-start', 'top', 'bottom'],
+                // Stay beside the card: near the bottom of the screen it slides up
+                // instead of jumping above the card.
+                flip: ['left-start'],
                 offset: { mainAxis: 8 },
             }}
         >
@@ -125,7 +127,7 @@ export function EventPreviewTooltip({ event, clubName, children }: EventPreviewT
                                             <Stack gap="0.5" color="fg.muted">
                                                 <HStack gap="1.5" minW="0">
                                                     <Icon boxSize="3.5" flexShrink="0">
-                                                        <PiCalendarBlank aria-hidden />
+                                                        <TbCalendar aria-hidden />
                                                     </Icon>
                                                     <Text fontSize="xs" truncate>
                                                         {dateLabel} · {timeLabel}
@@ -134,7 +136,7 @@ export function EventPreviewTooltip({ event, clubName, children }: EventPreviewT
 
                                                 <HStack gap="1.5" minW="0">
                                                     <Icon boxSize="3.5" flexShrink="0">
-                                                        <PiMapPin aria-hidden />
+                                                        <TbMapPin aria-hidden />
                                                     </Icon>
                                                     <Text fontSize="xs" truncate>
                                                         {event.location}
@@ -158,14 +160,7 @@ export function EventPreviewTooltip({ event, clubName, children }: EventPreviewT
                                             {event.tags.length > 0 && (
                                                 <Flex wrap="wrap" gap="1">
                                                     {event.tags.map((tag) => (
-                                                        <Badge
-                                                            key={tag}
-                                                            size="sm"
-                                                            variant="subtle"
-                                                            fontWeight="normal"
-                                                        >
-                                                            {tag}
-                                                        </Badge>
+                                                        <TagBadge key={tag} tag={tag} />
                                                     ))}
                                                 </Flex>
                                             )}

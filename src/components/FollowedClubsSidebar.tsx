@@ -1,5 +1,5 @@
 import { Avatar, Badge, Box, Flex, Heading, IconButton, Link, Stack, Text } from '@chakra-ui/react'
-import { PiX } from 'react-icons/pi'
+import { TbX } from 'react-icons/tb'
 import { Link as RouterLink } from 'react-router'
 import { clubPath } from '../routes/paths'
 import type { Club } from '../types'
@@ -112,7 +112,7 @@ export function FollowedClubsSidebar({ followedClubs, onUnfollow }: FollowedClub
                                     aria-label={`Unfollow ${club.name}`}
                                     onClick={() => onUnfollow(club)}
                                 >
-                                    <PiX aria-hidden />
+                                    <TbX aria-hidden />
                                 </IconButton>
                             </Tooltip>
                         </Flex>

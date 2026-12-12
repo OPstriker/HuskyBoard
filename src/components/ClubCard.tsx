@@ -1,5 +1,5 @@
 import { Avatar, Box, Button, Flex, Heading, HStack, Link, Text } from '@chakra-ui/react'
-import { PiCheck, PiPlus } from 'react-icons/pi'
+import { TbCheck, TbPlus } from 'react-icons/tb'
 import { Link as RouterLink } from 'react-router'
 import { clubPath } from '../routes/paths'
 import type { Club } from '../types'
@@ -86,7 +86,7 @@ export function ClubCard({ club, isFollowing, onToggleFollow }: ClubCardProps) {
                             }
                             onClick={onToggleFollow}
                         >
-                            {isFollowing ? <PiCheck aria-hidden /> : <PiPlus aria-hidden />}
+                            {isFollowing ? <TbCheck aria-hidden /> : <TbPlus aria-hidden />}
                             {isFollowing ? 'Following' : 'Follow'}
                         </Button>
                     </Tooltip>

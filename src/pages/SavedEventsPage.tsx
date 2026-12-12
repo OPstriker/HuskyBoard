@@ -1,6 +1,6 @@
 import { Button, Center, Heading, Icon, Stack, Text } from '@chakra-ui/react'
 import { useMemo } from 'react'
-import { PiBookmarkSimple } from 'react-icons/pi'
+import { TbBookmark } from 'react-icons/tb'
 import { Link as RouterLink } from 'react-router'
 import { SavedEventRow } from '../components/SavedEventRow'
 import { Tooltip } from '../components/Tooltip'
@@ -63,12 +63,8 @@ export function SavedEventsPage() {
                     aria-label="Saved events"
                     gap="0"
                     listStyleType="none"
-                    rounded="3xl"
-                    borderWidth="1px"
+                    borderTopWidth="1px"
                     borderColor="border"
-                    bg="bg"
-                    shadow="sm"
-                    overflow="hidden"
                 >
                     {rows.map((event) => (
                         <SavedEventRow
@@ -97,7 +93,7 @@ function EmptyState() {
         >
             <Stack gap="3" align="center" textAlign="center" maxW="sm">
                 <Icon boxSize="10" color="fg.muted">
-                    <PiBookmarkSimple aria-hidden />
+                    <TbBookmark aria-hidden />
                 </Icon>
                 <Heading as="h2" size="md">
                     No saved events yet

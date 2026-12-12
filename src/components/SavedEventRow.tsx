@@ -13,7 +13,7 @@ import {
     Text,
 } from '@chakra-ui/react'
 import type { ReactNode } from 'react'
-import { PiBookmarkSimpleFill, PiCalendarBlank, PiClock, PiMapPin } from 'react-icons/pi'
+import { TbBookmarkFilled, TbCalendar, TbClock, TbMapPin } from 'react-icons/tb'
 import { Link as RouterLink } from 'react-router'
 import { clubPath, eventPath } from '../routes/paths'
 import type { CampusEvent, Club } from '../types'
@@ -36,12 +36,11 @@ export function SavedEventRow({ event, club, onUnsave }: SavedEventRowProps) {
             display="flex"
             alignItems="center"
             gap={{ base: '4', md: '5' }}
-            p={{ base: '4', md: '5' }}
+            py={{ base: '4', md: '5' }}
             borderBottomWidth="1px"
             borderColor="border"
-            _last={{ borderBottomWidth: '0' }}
             transition="background-color 0.15s"
-            _hover={{ bg: 'bg.subtle' }}
+            _hover={{ bg: 'bg.muted' }}
         >
             <Avatar.Root size={{ base: 'lg', md: '2xl' }} variant="solid" flexShrink="0">
                 <Avatar.Fallback name={clubName} />
@@ -83,13 +82,13 @@ export function SavedEventRow({ event, club, onUnsave }: SavedEventRowProps) {
                 )}
 
                 <Flex wrap="wrap" columnGap="4" rowGap="1" color="fg.muted" fontSize="sm">
-                    <Detail icon={<PiCalendarBlank aria-hidden />}>
+                    <Detail icon={<TbCalendar aria-hidden />}>
                         {formatFullDate(new Date(event.start))}
                     </Detail>
-                    <Detail icon={<PiClock aria-hidden />}>
+                    <Detail icon={<TbClock aria-hidden />}>
                         {formatTimeRange(event.start, event.end)}
                     </Detail>
-                    <Detail icon={<PiMapPin aria-hidden />}>{event.location}</Detail>
+                    <Detail icon={<TbMapPin aria-hidden />}>{event.location}</Detail>
                 </Flex>
             </Stack>
 
@@ -104,7 +103,7 @@ export function SavedEventRow({ event, club, onUnsave }: SavedEventRowProps) {
                         aria-pressed
                         onClick={onUnsave}
                     >
-                        <PiBookmarkSimpleFill aria-hidden />
+                        <TbBookmarkFilled aria-hidden />
                         Saved
                     </Button>
                 </Tooltip>
