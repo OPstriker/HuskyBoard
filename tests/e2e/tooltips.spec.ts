@@ -81,3 +81,52 @@ test('IR-1: browse clubs page buttons and links show a tooltip on hover', async 
     await main.getByRole('button', { name: 'Clear search' }).hover()
     await expect(page.getByRole('tooltip').filter({ hasText: 'Clear search' })).toBeVisible()
 })
+
+test('IR-1: Saved Events page buttons and links show a tooltip on hover', async ({ page }) => {
+    await page.addInitScript(() => {
+        localStorage.setItem(
+            'huskyboard-student',
+            JSON.stringify({
+                state: {
+                    savedEvents: [
+                        { eventId: 'kasa-hwachae-night', savedAt: '2026-12-02T10:00:00.000Z' },
+                    ],
+                    followedClubIds: [],
+                },
+                version: 0,
+            }),
+        )
+    })
+    await page.goto('/saved')
+    const list = page.getByRole('list', { name: 'Saved events' })
+
+    const tooltips = [
+        {
+            control: list.getByRole('link', { name: 'Hwachae Night' }),
+            text: 'View details for Hwachae Night',
+        },
+        {
+            control: list.getByRole('link', { name: 'Korean American Student Association' }),
+            text: "View Korean American Student Association's profile",
+        },
+        {
+            control: list.getByRole('button', { name: 'Remove Hwachae Night from saved events' }),
+            text: 'Remove from saved events',
+        },
+    ]
+
+    for (const { control, text } of tooltips) {
+        await test.step(`hover "${text}"`, async () => {
+            await control.hover()
+            await expect(page.getByRole('tooltip').filter({ hasText: text })).toBeVisible()
+        })
+    }
+})
+
+test('IR-1: Saved Events empty state button shows a tooltip on hover', async ({ page }) => {
+    await page.goto('/saved')
+    await page.getByRole('main').getByRole('link', { name: 'Browse events' }).hover()
+    await expect(
+        page.getByRole('tooltip').filter({ hasText: 'Back to the All Campus Events calendar' }),
+    ).toBeVisible()
+})
