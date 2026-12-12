@@ -43,6 +43,19 @@ describe('UiStore filters', () => {
         expect(store.getState().activeTags).toEqual(['Culture'])
     })
 
+    it('sets tag and club filter lists directly and deduplicates', () => {
+        const store = makeStore()
+        store.getState().setActiveTags(['Food', 'Culture', 'Food'])
+        store.getState().setActiveClubIds(['kasa', 'nuts', 'kasa'])
+        expect(store.getState().activeTags).toEqual(['Food', 'Culture'])
+        expect(store.getState().activeClubIds).toEqual(['kasa', 'nuts'])
+
+        store.getState().setActiveTags([])
+        store.getState().setActiveClubIds([])
+        expect(store.getState().activeTags).toEqual([])
+        expect(store.getState().activeClubIds).toEqual([])
+    })
+
     it('clears all filters', () => {
         const store = makeStore()
         store.getState().toggleTag('Food')

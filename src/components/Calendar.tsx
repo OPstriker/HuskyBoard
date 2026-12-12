@@ -15,6 +15,9 @@ export interface CalendarProps {
     events: CampusEvent[]
     clubs: Club[]
     savedEventIds: ReadonlySet<string>
+    hasActiveFilters?: boolean
+    totalWeekEvents?: number
+    onClearFilters?: () => void
     onPreviousWeek: () => void
     onNextWeek: () => void
     onGoToDate: (date: Date) => void
@@ -29,6 +32,9 @@ export function Calendar({
     events,
     clubs,
     savedEventIds,
+    hasActiveFilters = false,
+    totalWeekEvents,
+    onClearFilters,
     onPreviousWeek,
     onNextWeek,
     onGoToDate,
@@ -96,6 +102,34 @@ export function Calendar({
                         </Button>
                     </Tooltip>
                 </HStack>
+
+                {hasActiveFilters && (
+                    <HStack gap="2" role="status" aria-live="polite" aria-atomic="true">
+                        {events.length === 0 ? (
+                            <>
+                                <Text fontSize="sm" color="fg.muted">
+                                    No events match your filters this week
+                                </Text>
+                                {onClearFilters && (
+                                    <Tooltip content="Clear all active filters">
+                                        <Button
+                                            size="xs"
+                                            variant="outline"
+                                            onClick={onClearFilters}
+                                        >
+                                            Clear filters
+                                        </Button>
+                                    </Tooltip>
+                                )}
+                            </>
+                        ) : (
+                            <Text fontSize="sm" color="fg.muted">
+                                Showing {events.length} of {totalWeekEvents ?? events.length}{' '}
+                                {(totalWeekEvents ?? events.length) === 1 ? 'event' : 'events'}
+                            </Text>
+                        )}
+                    </HStack>
+                )}
             </Flex>
 
             <Grid
