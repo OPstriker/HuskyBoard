@@ -18,7 +18,7 @@ export const routes: RouteObject[] = [
         Component: DefaultLayout,
         ErrorBoundary: RouteErrorPage,
         children: [
-            { path: ROUTES.home, Component: HomePage },
+            { path: ROUTES.home, Component: HomePage, handle: { fullBleed: true } },
             { path: ROUTES.event, Component: EventDetailPage },
             { path: ROUTES.savedEvents, Component: SavedEventsPage },
             { path: ROUTES.clubs, Component: BrowseClubsPage },

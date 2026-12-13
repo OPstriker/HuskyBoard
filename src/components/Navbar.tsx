@@ -1,13 +1,14 @@
 import { Box, HStack, Icon, Link, Text } from '@chakra-ui/react'
 import type { IconType } from 'react-icons'
+import { IoPaw } from 'react-icons/io5'
 import {
-    PiBookmarkSimple,
-    PiBookmarkSimpleFill,
-    PiHouse,
-    PiHouseFill,
-    PiMagnifyingGlass,
-    PiMagnifyingGlassFill,
-} from 'react-icons/pi'
+    TbBookmark,
+    TbBookmarkFilled,
+    TbHome,
+    TbHomeFilled,
+    TbSearch,
+    TbSearchFilled,
+} from 'react-icons/tb'
 import { NavLink } from 'react-router'
 import { ROUTES } from '../routes/paths'
 import { Tooltip } from './Tooltip'
@@ -25,31 +26,50 @@ const NAV_ITEMS: NavItem[] = [
         label: 'Home',
         tooltip: 'All Campus Events calendar',
         to: ROUTES.home,
-        icon: PiHouse,
-        activeIcon: PiHouseFill,
+        icon: TbHome,
+        activeIcon: TbHomeFilled,
     },
     {
         label: 'Browse Clubs',
         tooltip: 'Search and follow clubs',
         to: ROUTES.clubs,
-        icon: PiMagnifyingGlass,
-        activeIcon: PiMagnifyingGlassFill,
+        icon: TbSearch,
+        activeIcon: TbSearchFilled,
     },
     {
         label: 'Saved Events',
         tooltip: 'Events you have saved',
         to: ROUTES.savedEvents,
-        icon: PiBookmarkSimple,
-        activeIcon: PiBookmarkSimpleFill,
+        icon: TbBookmark,
+        activeIcon: TbBookmarkFilled,
     },
 ]
 
 /** The top navigation bar shown on every page (via DefaultLayout). */
 export function Navbar() {
     return (
-        <Box as="header" position="sticky" top="0" zIndex="sticky" bg="bg" borderBottomWidth="1px">
+        <Box
+            as="header"
+            position="sticky"
+            top="0"
+            zIndex="sticky"
+            h="72px"
+            display="flex"
+            alignItems="center"
+            bg="bg"
+            borderBottomWidth="1px"
+        >
+            <HStack gap="2" ps="6" pe="6" color="colorPalette.solid">
+                <Icon boxSize="6">
+                    <IoPaw aria-hidden />
+                </Icon>
+                <Text fontSize="xl" fontWeight="bold" letterSpacing="tight" color="fg">
+                    HuskyBoard
+                </Text>
+            </HStack>
+
             <nav aria-label="Main">
-                <HStack as="ul" gap="1" px="4" py="2" listStyleType="none">
+                <HStack as="ul" gap="1" listStyleType="none">
                     {NAV_ITEMS.map((item) => (
                         <li key={item.to}>
                             <NavItemLink item={item} />
@@ -69,31 +89,34 @@ function NavItemLink({ item }: { item: NavItem }) {
             <Link
                 asChild
                 display="flex"
-                flexDirection="column"
                 alignItems="center"
-                gap="0.5"
-                minW="20"
-                px="3"
-                py="1.5"
-                rounded="md"
+                gap="2"
+                px="3.5"
+                py="2"
+                rounded="full"
                 color="fg.muted"
+                fontSize="sm"
+                fontWeight="medium"
                 textDecoration="none"
-                _hover={{ bg: 'bg.subtle', color: 'fg', textDecoration: 'none' }}
-                _currentPage={{ color: 'fg', fontWeight: 'semibold' }}
+                _hover={{ bg: 'bg.muted', color: 'fg', textDecoration: 'none' }}
+                _currentPage={{
+                    bg: 'colorPalette.subtle',
+                    color: 'colorPalette.fg',
+                    fontWeight: 'semibold',
+                }}
             >
                 <NavLink to={to}>
                     {({ isActive }) => (
                         <>
-                            <Icon boxSize="7">
+                            {/* Up 1px so the icon looks centered with the word next to it */}
+                            <Icon boxSize="4.5" transform="translateY(-1px)">
                                 {isActive ? (
                                     <FilledIcon aria-hidden />
                                 ) : (
                                     <OutlineIcon aria-hidden />
                                 )}
                             </Icon>
-                            <Text as="span" fontSize="xs">
-                                {label}
-                            </Text>
+                            {label}
                         </>
                     )}
                 </NavLink>

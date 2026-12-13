@@ -29,11 +29,44 @@ test('FR-7: Follow/Following on the event page updates the followed clubs list',
     await expect.poll(followedClubIds).toEqual([])
 })
 
-test.fixme('FR-7: a club followed from the event page shows up in the Following filter', async () => {
+test('FR-7: a club followed from the event page shows up in the Following filter', async ({
+    page,
+}) => {
+    // Wednesday, Dec 9 2026: week of Dec 6–12 has 7 events, including 1 KASA event ("Live Dating Show").
+    await page.clock.setFixedTime(new Date('2026-12-09T12:00:00-05:00'))
+
     // 1. Open an event page and click Follow
-    // 2. Go to Home and expect the club listed under the Following filter.
-    // 3. Apply the Following filter and expect only that club's events to show on calendar.
-    // 4. Return to the event and click Following and expect the club removed from the filter.
+    await page.goto('/events/kasa-hwachae-night')
+    await page.getByRole('button', { name: 'Follow', exact: true }).click()
+    await expect(page.getByRole('button', { name: 'Following', exact: true })).toBeVisible()
+
+    // 2. Go to Home and expect the club listed under the Following filter
+    await page.getByRole('link', { name: 'All Campus Events' }).click()
+    const main = page.getByRole('main')
+    const sidebar = main.getByRole('complementary', { name: 'Filters' })
+    const eventLinks = main.locator('a[href^="/events/"]')
+
+    await expect(
+        sidebar.getByRole('checkbox', { name: 'Korean American Student Association' }),
+    ).toBeAttached()
+    await expect(eventLinks).toHaveCount(7)
+
+    // 3. Apply the Following filter and expect only that club's events to show on the calendar
+    await sidebar.locator('label', { hasText: 'Korean American Student Association' }).click()
+    await expect(eventLinks).toHaveCount(1)
+    await expect(main.getByRole('link', { name: /Live Dating Show/i })).toBeVisible()
+
+    // 4. Return to the event, click Following to unfollow, and expect the club removed from the filter
+    await page.goto('/events/kasa-hwachae-night')
+    await page.getByRole('button', { name: 'Following', exact: true }).click()
+    await expect(page.getByRole('button', { name: 'Follow', exact: true })).toBeVisible()
+
+    await page.getByRole('link', { name: 'All Campus Events' }).click()
+    await expect(
+        sidebar.getByRole('checkbox', { name: 'Korean American Student Association' }),
+    ).toHaveCount(0)
+    await expect(sidebar.getByText(/aren't following any clubs yet/i)).toBeVisible()
+    await expect(eventLinks).toHaveCount(7)
 })
 
 test('Browse Clubs page renders all club cards and an empty followed sidebar', async ({ page }) => {

@@ -1,14 +1,19 @@
 import { Toaster as ChakraToaster, Icon, Portal, Stack, Toast } from '@chakra-ui/react'
 import type { ReactNode } from 'react'
-import { PiCheckCircleFill, PiInfoFill, PiWarningCircleFill } from 'react-icons/pi'
+import {
+    TbAlertCircleFilled,
+    TbAlertTriangleFilled,
+    TbCircleCheckFilled,
+    TbInfoCircleFilled,
+} from 'react-icons/tb'
 import { toaster } from '../utils/toaster'
 
 /** The icon and its color for each kind of message. */
 const TOAST_ICONS: Record<string, { icon: ReactNode; color: string }> = {
-    success: { icon: <PiCheckCircleFill />, color: 'green.500' },
-    info: { icon: <PiInfoFill />, color: 'blue.500' },
-    warning: { icon: <PiWarningCircleFill />, color: 'orange.500' },
-    error: { icon: <PiWarningCircleFill />, color: 'red.500' },
+    success: { icon: <TbCircleCheckFilled />, color: 'green.500' },
+    info: { icon: <TbInfoCircleFilled />, color: 'blue.500' },
+    warning: { icon: <TbAlertTriangleFilled />, color: 'orange.500' },
+    error: { icon: <TbAlertCircleFilled />, color: 'red.500' },
 }
 
 /** Displays the messages created with `toaster.create(...)`. Rendered once, in DefaultLayout. */
@@ -25,8 +30,9 @@ export function Toaster() {
                             color="fg"
                             borderWidth="1px"
                             borderColor="border"
-                            rounded="2xl"
-                            shadow="lg"
+                            rounded="lg"
+                            // Flat, with just a border, like the cards on the page
+                            shadow="none"
                         >
                             <Icon boxSize="5" color={icon.color} flexShrink="0" mt="0.5">
                                 {icon.icon}
