@@ -13,10 +13,12 @@ import {
     Stack,
     Text,
 } from '@chakra-ui/react'
-import { useState } from 'react'
-import { PiArrowLeft, PiCalendarBlank, PiCaretRight, PiMapPin } from 'react-icons/pi'
+import { type ReactNode, useState } from 'react'
+import { PiArrowLeft, PiCalendarBlank, PiCaretRight, PiClock, PiMapPin } from 'react-icons/pi'
 import { Link as RouterLink, useLocation, useNavigate, useParams } from 'react-router'
+import { EventPoster } from '../components/EventPoster'
 import { FollowClubButton } from '../components/FollowClubButton'
+import { TagBadge } from '../components/TagBadge'
 import { Tooltip } from '../components/Tooltip'
 import { eventPath, ROUTES } from '../routes/paths'
 import { selectClubById, selectClubEventGroups, useClubStore, useEventStore } from '../stores'
@@ -87,11 +89,19 @@ export function ClubProfilePage() {
                 ) : upcoming.length === 0 ? (
                     <Text color="fg.muted">No upcoming events.</Text>
                 ) : (
-                    <ClubEventList events={upcoming} aria-label={`${club.name} upcoming events`} />
+                    <ClubEventList
+                        events={upcoming}
+                        clubName={club.name}
+                        aria-label={`${club.name} upcoming events`}
+                    />
                 )}
 
                 {past.length > 0 && (
-                    <PastEvents events={past} aria-label={`${club.name} past events`} />
+                    <PastEvents
+                        events={past}
+                        clubName={club.name}
+                        aria-label={`${club.name} past events`}
+                    />
                 )}
             </Stack>
         </Stack>
@@ -100,12 +110,18 @@ export function ClubProfilePage() {
 
 interface ClubEventListProps {
     events: CampusEvent[]
+    clubName: string
     'aria-label': string
     isPast?: boolean
 }
 
 /** The rounded card of event rows used for both upcoming and past events. */
-function ClubEventList({ events, 'aria-label': ariaLabel, isPast = false }: ClubEventListProps) {
+function ClubEventList({
+    events,
+    clubName,
+    'aria-label': ariaLabel,
+    isPast = false,
+}: ClubEventListProps) {
     return (
         <Stack
             as="ul"
@@ -120,7 +136,7 @@ function ClubEventList({ events, 'aria-label': ariaLabel, isPast = false }: Club
             overflow="hidden"
         >
             {events.map((event) => (
-                <ClubEventRow key={event.id} event={event} isPast={isPast} />
+                <ClubEventRow key={event.id} event={event} clubName={clubName} isPast={isPast} />
             ))}
         </Stack>
     )
@@ -130,7 +146,7 @@ function ClubEventList({ events, 'aria-label': ariaLabel, isPast = false }: Club
  * Past events, hidden until the student opens them. The rows aren't rendered
  * at all while closed (lazyMount + unmountOnExit).
  */
-function PastEvents({ events, 'aria-label': ariaLabel }: ClubEventListProps) {
+function PastEvents({ events, clubName, 'aria-label': ariaLabel }: ClubEventListProps) {
     const [open, setOpen] = useState(false)
 
     return (
@@ -156,7 +172,7 @@ function PastEvents({ events, 'aria-label': ariaLabel }: ClubEventListProps) {
             </Tooltip>
 
             <Collapsible.Content pt="3">
-                <ClubEventList events={events} aria-label={ariaLabel} isPast />
+                <ClubEventList events={events} clubName={clubName} aria-label={ariaLabel} isPast />
             </Collapsible.Content>
         </Collapsible.Root>
     )
@@ -206,60 +222,98 @@ function ClubNotFound() {
 
 interface ClubEventRowProps {
     event: CampusEvent
+    clubName: string
     isPast: boolean
 }
 
-/** One event in the sketch's layout: name and description on the left, date and time on the right. */
-function ClubEventRow({ event, isPast }: ClubEventRowProps) {
+/**
+ * A compact version of the event page's post card: the poster on the left,
+ * then the title, date, time, location, a short description and the tags.
+ */
+function ClubEventRow({ event, clubName, isPast }: ClubEventRowProps) {
     return (
         <LinkBox
             as="li"
             display="flex"
-            alignItems="flex-start"
-            gap={{ base: '4', md: '6' }}
-            p={{ base: '4', md: '5' }}
+            alignItems="stretch"
+            gap={{ base: '4', md: '5' }}
+            p={{ base: '3', md: '4' }}
             borderBottomWidth="1px"
             borderColor="border"
             _last={{ borderBottomWidth: '0' }}
             transition="background-color 0.15s"
             _hover={{ bg: 'bg.subtle' }}
         >
-            <Stack gap="2" flex="1" minW="0">
-                {/* The title's link covers the whole row, so clicking anywhere opens the event */}
-                <Heading
-                    as="h3"
-                    size="md"
-                    letterSpacing="tight"
-                    lineClamp="2"
-                    color={isPast ? 'fg.muted' : undefined}
-                >
-                    <Tooltip
-                        content={`View details for ${event.title}`}
-                        positioning={{ placement: 'right' }}
+            {/* Past posters are grayed out a little, so they read as "already happened" */}
+            <Box
+                w={{ base: '24', md: '32' }}
+                flexShrink="0"
+                alignSelf="flex-start"
+                rounded="xl"
+                overflow="hidden"
+                borderWidth="1px"
+                borderColor="border"
+                filter={isPast ? 'grayscale(0.7)' : undefined}
+            >
+                <EventPoster event={event} clubName={clubName} size="sm" />
+            </Box>
+
+            <Flex direction="column" justify="space-between" gap="3" flex="1" minW="0">
+                <Stack gap="1.5">
+                    {/* The title's link covers the whole row, so clicking anywhere opens the event */}
+                    <Heading
+                        as="h3"
+                        size="md"
+                        letterSpacing="tight"
+                        lineClamp="2"
+                        color={isPast ? 'fg.muted' : undefined}
                     >
-                        <LinkOverlay asChild>
-                            <RouterLink to={eventPath(event.id)}>{event.title}</RouterLink>
-                        </LinkOverlay>
-                    </Tooltip>
-                </Heading>
+                        <Tooltip
+                            content={`View details for ${event.title}`}
+                            positioning={{ placement: 'right' }}
+                        >
+                            <LinkOverlay asChild>
+                                <RouterLink to={eventPath(event.id)}>{event.title}</RouterLink>
+                            </LinkOverlay>
+                        </Tooltip>
+                    </Heading>
 
-                <Text color="fg.muted" lineClamp="2">
-                    {event.description}
-                </Text>
+                    <Flex wrap="wrap" columnGap="4" rowGap="1" color="fg.muted" fontSize="sm">
+                        <Detail icon={<PiCalendarBlank aria-hidden />}>
+                            {formatFullDate(new Date(event.start))}
+                        </Detail>
+                        <Detail icon={<PiClock aria-hidden />}>
+                            {formatTimeRange(event.start, event.end)}
+                        </Detail>
+                        <Detail icon={<PiMapPin aria-hidden />}>{event.location}</Detail>
+                    </Flex>
 
-                <HStack gap="1.5" color="fg.muted" fontSize="sm">
-                    <Icon boxSize="4" flexShrink="0">
-                        <PiMapPin aria-hidden />
-                    </Icon>
-                    <Text>{event.location}</Text>
-                </HStack>
-            </Stack>
+                    <Text color="fg.muted" fontSize="sm" lineClamp="2">
+                        {event.description}
+                    </Text>
+                </Stack>
 
-            <Stack gap="1" align="flex-end" textAlign="right" flexShrink="0" fontSize="sm">
-                <Text fontWeight="semibold">{formatFullDate(new Date(event.start))}</Text>
-                <Text color="fg.muted">{formatTimeRange(event.start, event.end)}</Text>
-            </Stack>
+                {event.tags.length > 0 && (
+                    <HStack gap="1.5" wrap="wrap">
+                        {event.tags.map((tag) => (
+                            <TagBadge key={tag} tag={tag} />
+                        ))}
+                    </HStack>
+                )}
+            </Flex>
         </LinkBox>
+    )
+}
+
+/** One icon + text pair in a row's date / time / location line. */
+function Detail({ icon, children }: { icon: ReactNode; children: ReactNode }) {
+    return (
+        <HStack gap="1.5">
+            <Icon boxSize="4" flexShrink="0">
+                {icon}
+            </Icon>
+            <Text>{children}</Text>
+        </HStack>
     )
 }
 
