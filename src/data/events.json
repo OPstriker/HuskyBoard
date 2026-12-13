@@ -7,7 +7,8 @@
     "end": "2026-12-09T17:00:00-05:00",
     "location": "Snell Quad",
     "description": "Want to help raise money for Brookview House? Have something personal against an Eboard member? Pull up to pie or tortilla slap our Eboard! $5 pie throw, $3 tortilla slap or $7 combo. A portion of our earnings will go toward Brookview House and their mission of helping women and children break the cycle of homelessness and poverty through safe housing, education and support services. Come support HSG and a good cause!",
-    "tags": ["Fundraiser", "Social"]
+    "tags": ["Fundraiser", "Social"],
+    "posterUrl": "/events/hsg-pie-the-eboard.png"
   },
   {
     "id": "cheese-chem-collab",
@@ -15,9 +16,10 @@
     "clubId": "cheese-club",
     "start": "2026-12-12T20:00:00-05:00",
     "end": "2026-12-12T21:30:00-05:00",
-    "location": "Shillman Hall 335",
+    "location": "Shillman Hall 355",
     "description": "The collab you least expected but are going to love: the first ever Cheese Club x Chem Club (NUSAACS) event! What are we doing? Come and find out!",
-    "tags": ["Food", "Social"]
+    "tags": ["Food", "Social"],
+    "posterUrl": "/events/cheese-chem-collab.png"
   },
   {
     "id": "cheese-cheesegiving",
@@ -27,7 +29,8 @@
     "end": "2026-12-19T21:30:00-05:00",
     "location": "Shillman Hall 335",
     "description": "You've celebrated Thanksgiving, but have you celebrated Cheesegiving? We're catering our largest event of the semester, filled with cozy Thanksgiving classics and some cheesy surprises. Whether you'll be home to see loved ones this Thanksgiving or spending the week on campus, we want to provide you with a warm meal and some holiday cheer.",
-    "tags": ["Food", "Social"]
+    "tags": ["Food", "Social"],
+    "posterUrl": "/events/cheese-cheesegiving.png"
   },
   {
     "id": "eon-pastry-fundraiser",
@@ -37,7 +40,8 @@
     "end": "2026-12-14T16:00:00-05:00",
     "location": "Curry Student Center Crossroads",
     "description": "It's time for Eon's second fundraiser of the fall semester! Come grab some pastries before the semester ends.",
-    "tags": ["Food", "Fundraiser"]
+    "tags": ["Food", "Fundraiser"],
+    "posterUrl": "/events/eon-pastry-fundraiser.png"
   },
   {
     "id": "kasa-choom-workshop-4",
@@ -47,7 +51,8 @@
     "end": "2026-12-14T22:00:00-05:00",
     "location": "TBD",
     "description": "Come learn ILLIT's You're Under Arrest, taught by Clara! It will be beginner friendly, so don't be shy and come dance with your friends. Location will be announced soon.",
-    "tags": ["Dance", "Culture", "Workshop"]
+    "tags": ["Dance", "Culture", "Workshop"],
+    "posterUrl": "/events/kasa-choom-workshop-4.png"
   },
   {
     "id": "nuts-secret-santa",
@@ -57,7 +62,8 @@
     "end": "2026-12-02T20:00:00-05:00",
     "location": "Snell Library 043",
     "description": "Happy holidays everyone! Sign up for the Secret Santa name draw to buy someone a gift with a budget of $15-20. Sign up by November 27th and you'll receive an email by the 29th telling you who to shop for. Join us for the gift reveal and cookie decorating!",
-    "tags": ["Social", "Food"]
+    "tags": ["Social", "Food"],
+    "posterUrl": "/events/nuts-secret-santa.png"
   },
   {
     "id": "kasa-hwachae-night",
@@ -67,7 +73,8 @@
     "end": "2026-12-03T21:00:00-05:00",
     "location": "Curry Student Center 226",
     "description": "Join us for a fun night of games, activities and hwachae! All ingredients will be provided.",
-    "tags": ["Food", "Culture"]
+    "tags": ["Food", "Culture"],
+    "posterUrl": "/events/kasa-hwachae-night.png"
   },
   {
     "id": "kinematix-funktion-xvii",
@@ -75,9 +82,10 @@
     "clubId": "kinematix",
     "start": "2026-12-05T19:00:00-05:00",
     "end": "2026-12-05T21:30:00-05:00",
-    "location": "TBD",
+    "location": "Blackman Auditorium",
     "description": "Funk'tion XVII is here! Doors open at 6:15 PM and the show starts at 7:00 PM. This show is sold out, and no tickets will be sold at the door.",
-    "tags": ["Dance", "Performance"]
+    "tags": ["Dance", "Performance"],
+    "posterUrl": "/events/kinematix-funktion-xvii.png"
   },
   {
     "id": "eon-end-of-year-potluck",
@@ -87,17 +95,19 @@
     "end": "2026-12-06T20:00:00-05:00",
     "location": "Dodge Hall 50",
     "description": "With the fall semester ending, we want to celebrate with our end of the year potluck! The sign-up sheet can be found on our Instagram and Discord.",
-    "tags": ["Food", "Social"]
+    "tags": ["Food", "Social"],
+    "posterUrl": "/events/eon-end-of-year-potluck.png"
   },
   {
     "id": "hsg-case-workshop",
     "title": "Case Workshop",
     "clubId": "hsg",
-    "start": "2026-12-07T19:00:00-05:00",
-    "end": "2026-12-07T20:00:00-05:00",
-    "location": "Dodge Hall 173",
+    "start": "2026-12-07T18:30:00-05:00",
+    "end": "2026-12-07T19:30:00-05:00",
+    "location": "Virtual",
     "description": "Join HSG for our Case Workshop, where we will guide you through every essential step of the process, from crafting a standout resume to mastering fit and case interviews. The curriculum covers what a case interview entails, how to organize your thoughts, the fundamentals of business acumen and how to deliver a compelling recommendation with confidence. The session features a live case demonstration followed by an interactive Q&A. Whether you are preparing for your HSG interview or any consulting role, don't miss this opportunity.",
-    "tags": ["Career", "Workshop"]
+    "tags": ["Career", "Workshop"],
+    "posterUrl": "/events/hsg-case-workshop.png"
   },
   {
     "id": "akpsi-info-session-1",
@@ -107,7 +117,8 @@
     "end": "2026-12-08T21:00:00-05:00",
     "location": "Shillman Hall 135",
     "description": "Take your pitch to the next level at our first information session and Elevator Pitch Workshop. This is one of two information sessions, and you must attend at least one for your application to be considered. Business casual attire.",
-    "tags": ["Career", "Workshop"]
+    "tags": ["Career", "Workshop"],
+    "posterUrl": "/events/akpsi-info-session-1.png"
   },
   {
     "id": "ner-info-session",
@@ -115,9 +126,10 @@
     "clubId": "nu-electric-racing",
     "start": "2026-12-09T18:30:00-05:00",
     "end": "2026-12-09T19:30:00-05:00",
-    "location": "Snell Engineering 108",
+    "location": "Shillman Hall 135",
     "description": "Learn about our subteams and how to get involved.",
-    "tags": ["Engineering", "Food"]
+    "tags": ["Engineering", "Food"],
+    "posterUrl": "/events/ner-info-session.png"
   },
   {
     "id": "kasa-live-dating-show",
@@ -127,7 +139,8 @@
     "end": "2026-12-09T21:00:00-05:00",
     "location": "BU George Sherman Union Ballroom",
     "description": "Looking for someone to text over break? BU KSA, BU TASA, NEU KASA, BU THAISA and BU HKSA are partnering with Rifflect to bring a live dating show to BU. Close out the semester with a night full of games, chaos and possibly leaving with that special someone! Apply to be a contestant, or RSVP to watch the drama (RSVP is required to attend). Free food, Red Bull and prizes for the winners of the show.",
-    "tags": ["Social", "Culture", "Food"]
+    "tags": ["Social", "Culture", "Food"],
+    "posterUrl": "/events/kasa-live-dating-show.png"
   },
   {
     "id": "akpsi-info-session-2",
@@ -137,6 +150,7 @@
     "end": "2026-12-14T21:00:00-05:00",
     "location": "Cargill Hall 097",
     "description": "Hear from a Wells Fargo Vice President in Corporate and Investment Banking and get valuable, actionable feedback on your resume. Please bring 10 printed copies of your resume. Business casual attire.",
-    "tags": ["Career", "Workshop"]
+    "tags": ["Career", "Workshop"],
+    "posterUrl": "/events/akpsi-info-session-2.png"
   }
 ]
