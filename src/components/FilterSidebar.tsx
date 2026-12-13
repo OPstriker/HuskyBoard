@@ -14,10 +14,11 @@ import {
     Text,
 } from '@chakra-ui/react'
 import { useId, useMemo, useState, type ReactNode } from 'react'
-import { PiCaretDown, PiCaretRight } from 'react-icons/pi'
+import { TbChevronDown, TbChevronRight } from 'react-icons/tb'
 import { Link as RouterLink } from 'react-router'
 import { ROUTES } from '../routes/paths'
 import type { Club } from '../types'
+import { tagPalette } from '../utils/tagColors'
 import { Tooltip } from './Tooltip'
 
 export interface FilterSidebarProps {
@@ -283,7 +284,20 @@ export function FilterSidebar({
                                                 >
                                                     <Checkbox.HiddenInput />
                                                     <Checkbox.Control flexShrink="0" />
-                                                    <Checkbox.Label minW="0" flex="1">
+                                                    <Checkbox.Label
+                                                        display="flex"
+                                                        alignItems="center"
+                                                        gap="2"
+                                                        minW="0"
+                                                        flex="1"
+                                                    >
+                                                        <Box
+                                                            aria-hidden="true"
+                                                            boxSize="2"
+                                                            flexShrink="0"
+                                                            rounded="full"
+                                                            bg={`${tagPalette(tag)}.solid`}
+                                                        />
                                                         <Text
                                                             as="span"
                                                             fontSize="sm"
@@ -378,7 +392,7 @@ function FilterGroup({
                         aria-controls={contentId}
                         onClick={onToggleExpanded}
                     >
-                        {expanded ? <PiCaretDown aria-hidden /> : <PiCaretRight aria-hidden />}
+                        {expanded ? <TbChevronDown aria-hidden /> : <TbChevronRight aria-hidden />}
                     </IconButton>
                 </Tooltip>
             </Flex>

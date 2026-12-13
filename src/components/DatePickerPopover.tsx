@@ -13,7 +13,7 @@ import {
     Text,
 } from '@chakra-ui/react'
 import { type SubmitEvent, useMemo, useRef, useState } from 'react'
-import { PiCalendarBlank, PiCaretLeft, PiCaretRight } from 'react-icons/pi'
+import { TbCalendar, TbChevronLeft, TbChevronRight } from 'react-icons/tb'
 import {
     formatFullDate,
     formatIsoDate,
@@ -114,7 +114,7 @@ export function DatePickerPopover({
                             onClick={() => handleOpenChange(!open)}
                         >
                             <Icon boxSize="4">
-                                <PiCalendarBlank aria-hidden />
+                                <TbCalendar aria-hidden />
                             </Icon>
                             {weekRangeLabel}
                         </Button>
@@ -166,7 +166,7 @@ export function DatePickerPopover({
                                                 )
                                             }
                                         >
-                                            <PiCaretLeft aria-hidden />
+                                            <TbChevronLeft aria-hidden />
                                         </IconButton>
                                     </Tooltip>
 
@@ -190,7 +190,7 @@ export function DatePickerPopover({
                                                 )
                                             }
                                         >
-                                            <PiCaretRight aria-hidden />
+                                            <TbChevronRight aria-hidden />
                                         </IconButton>
                                     </Tooltip>
                                 </Flex>

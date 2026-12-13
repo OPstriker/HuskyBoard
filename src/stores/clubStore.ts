@@ -7,8 +7,7 @@ export interface ClubState {
 }
 
 /** All Northeastern clubs, seeded from src/data/clubs.json. */
-export const createClubStore = (clubs: Club[] = clubsSeed) =>
-    create<ClubState>()(() => ({ clubs }))
+export const createClubStore = (clubs: Club[] = clubsSeed) => create<ClubState>()(() => ({ clubs }))
 
 export const useClubStore = createClubStore()
 

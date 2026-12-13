@@ -11,7 +11,7 @@ import {
     Text,
 } from '@chakra-ui/react'
 import { useMemo } from 'react'
-import { PiCaretLeft, PiCaretRight, PiDesktop } from 'react-icons/pi'
+import { TbChevronLeft, TbChevronRight, TbDeviceDesktop } from 'react-icons/tb'
 import type { CampusEvent, Club } from '../types'
 import { formatIsoDate, formatWeekRange, isSameDay } from '../utils/calendar'
 import { daysOfWeek } from '../utils/week'
@@ -83,7 +83,7 @@ export function Calendar({
             >
                 <Stack gap="3" align="center" textAlign="center" maxW="md">
                     <Icon boxSize="10" color="fg.muted">
-                        <PiDesktop aria-hidden />
+                        <TbDeviceDesktop aria-hidden />
                     </Icon>
                     <Heading as="h2" size="lg" letterSpacing="tight">
                         Calendar is not supported on mobile viewports
@@ -104,7 +104,7 @@ export function Calendar({
                     gap="3"
                     aria-label="Calendar navigation"
                 >
-                    <HStack gap="2" wrap="wrap">
+                    <HStack gap="2" wrap="wrap" colorPalette="gray">
                         <Tooltip content="Previous week">
                             <IconButton
                                 aria-label="Previous week"
@@ -112,7 +112,7 @@ export function Calendar({
                                 size="sm"
                                 onClick={onPreviousWeek}
                             >
-                                <PiCaretLeft aria-hidden />
+                                <TbChevronLeft aria-hidden />
                             </IconButton>
                         </Tooltip>
 
@@ -130,7 +130,7 @@ export function Calendar({
                                 size="sm"
                                 onClick={onNextWeek}
                             >
-                                <PiCaretRight aria-hidden />
+                                <TbChevronRight aria-hidden />
                             </IconButton>
                         </Tooltip>
 
@@ -209,7 +209,7 @@ export function Calendar({
                                     py="2.5"
                                     borderBottomWidth="1px"
                                     borderColor="border"
-                                    bg={isToday ? 'bg.muted' : 'bg.subtle'}
+                                    bg={isToday ? 'colorPalette.subtle' : 'bg.subtle'}
                                 >
                                     <Text
                                         fontSize="xs"
@@ -224,8 +224,8 @@ export function Calendar({
                                         w="7"
                                         h="7"
                                         rounded="full"
-                                        bg={isToday ? 'bg.inverted' : 'transparent'}
-                                        color={isToday ? 'fg.inverted' : 'fg'}
+                                        bg={isToday ? 'colorPalette.solid' : 'transparent'}
+                                        color={isToday ? 'colorPalette.contrast' : 'fg'}
                                         fontSize="sm"
                                         fontWeight={isToday ? 'bold' : 'medium'}
                                     >

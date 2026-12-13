@@ -12,7 +12,7 @@ import {
     VisuallyHidden,
 } from '@chakra-ui/react'
 import { useId, useMemo, useRef, useState } from 'react'
-import { PiMagnifyingGlass, PiX } from 'react-icons/pi'
+import { TbSearch, TbX } from 'react-icons/tb'
 import { ClubCard } from '../components/ClubCard'
 import { FollowedClubsSidebar } from '../components/FollowedClubsSidebar'
 import { Tooltip } from '../components/Tooltip'
@@ -116,7 +116,7 @@ export function BrowseClubsPage() {
                                 zIndex="1"
                             >
                                 <Icon boxSize="4.5">
-                                    <PiMagnifyingGlass aria-hidden />
+                                    <TbSearch aria-hidden />
                                 </Icon>
                             </Center>
 
@@ -154,7 +154,7 @@ export function BrowseClubsPage() {
                                             aria-label="Clear search"
                                             onClick={handleClearSearch}
                                         >
-                                            <PiX aria-hidden />
+                                            <TbX aria-hidden />
                                         </IconButton>
                                     </Tooltip>
                                 </Center>

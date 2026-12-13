@@ -1,20 +1,12 @@
 import { Flex, Image, Text } from '@chakra-ui/react'
 import type { CampusEvent } from '../types'
+import { tagPalette } from '../utils/tagColors'
 
-/** Background color for the generated poster, picked by the event's first tag. */
-const TAG_COLORS: Record<string, string> = {
-    Food: 'orange.600',
-    Culture: 'purple.600',
-    Social: 'blue.600',
-    Sports: 'green.600',
-    Career: 'gray.800',
-    Fundraiser: 'pink.600',
-    Dance: 'red.600',
-    Performance: 'cyan.700',
-    Workshop: 'teal.600',
-    Engineering: 'blue.800',
+/** Poster background in the color of the event's first tag (darker yellow, so white text stays readable). */
+function posterBackground(tag: string | undefined) {
+    const palette = tagPalette(tag)
+    return palette === 'yellow' ? 'yellow.700' : `${palette}.600`
 }
-const DEFAULT_COLOR = 'gray.600'
 
 /** Long titles get a smaller font so they fit on the poster. */
 function titleFontSize(title: string, compact: boolean) {
@@ -55,7 +47,7 @@ export function EventPoster({ event, clubName, size = 'md' }: EventPosterProps) 
         )
     }
 
-    const background = TAG_COLORS[event.tags[0]] ?? DEFAULT_COLOR
+    const background = posterBackground(event.tags[0])
     const date = new Date(event.start)
     const month = date.toLocaleDateString('en-US', { month: 'short' })
 

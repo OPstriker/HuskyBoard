@@ -1,6 +1,5 @@
 import {
     Avatar,
-    Badge,
     Box,
     Button,
     Flex,
@@ -14,18 +13,19 @@ import {
 } from '@chakra-ui/react'
 import type { ReactNode } from 'react'
 import {
-    PiArrowLeft,
-    PiBookmarkSimple,
-    PiBookmarkSimpleFill,
-    PiCalendarBlank,
-    PiCheck,
-    PiClock,
-    PiDownloadSimple,
-    PiMapPin,
-    PiPlus,
-} from 'react-icons/pi'
+    TbArrowLeft,
+    TbBookmark,
+    TbBookmarkFilled,
+    TbCalendar,
+    TbCheck,
+    TbClock,
+    TbDownload,
+    TbMapPin,
+    TbPlus,
+} from 'react-icons/tb'
 import { Link as RouterLink, useParams } from 'react-router'
 import { EventPoster } from '../components/EventPoster'
+import { TagBadge } from '../components/TagBadge'
 import { Tooltip } from '../components/Tooltip'
 import { clubPath, ROUTES } from '../routes/paths'
 import {
@@ -147,7 +147,7 @@ export function EventDetailPage() {
                                 aria-pressed={isFollowing}
                                 onClick={handleToggleFollow}
                             >
-                                {isFollowing ? <PiCheck aria-hidden /> : <PiPlus aria-hidden />}
+                                {isFollowing ? <TbCheck aria-hidden /> : <TbPlus aria-hidden />}
                                 {isFollowing ? 'Following' : 'Follow'}
                             </Button>
                         </Tooltip>
@@ -174,9 +174,9 @@ export function EventDetailPage() {
                                 onClick={handleToggleSaved}
                             >
                                 {isSaved ? (
-                                    <PiBookmarkSimpleFill aria-hidden />
+                                    <TbBookmarkFilled aria-hidden />
                                 ) : (
-                                    <PiBookmarkSimple aria-hidden />
+                                    <TbBookmark aria-hidden />
                                 )}
                                 {isSaved ? 'Saved' : 'Save'}
                             </Button>
@@ -189,7 +189,7 @@ export function EventDetailPage() {
                                 variant="outline"
                                 onClick={handleDownload}
                             >
-                                <PiDownloadSimple aria-hidden />
+                                <TbDownload aria-hidden />
                                 Download (.ics)
                             </Button>
                         </Tooltip>
@@ -197,13 +197,13 @@ export function EventDetailPage() {
                 </Flex>
 
                 <Flex wrap="wrap" gap="2">
-                    <InfoChip icon={<PiCalendarBlank aria-hidden />}>
+                    <InfoChip icon={<TbCalendar aria-hidden />}>
                         {formatFullDate(new Date(event.start))}
                     </InfoChip>
-                    <InfoChip icon={<PiClock aria-hidden />}>
+                    <InfoChip icon={<TbClock aria-hidden />}>
                         {formatTimeRange(event.start, event.end)}
                     </InfoChip>
-                    <InfoChip icon={<PiMapPin aria-hidden />}>{event.location}</InfoChip>
+                    <InfoChip icon={<TbMapPin aria-hidden />}>{event.location}</InfoChip>
                 </Flex>
             </Stack>
 
@@ -238,16 +238,7 @@ export function EventDetailPage() {
                     {event.tags.length > 0 && (
                         <HStack gap="2" wrap="wrap" aria-label="Tags">
                             {event.tags.map((tag) => (
-                                <Badge
-                                    key={tag}
-                                    variant="outline"
-                                    size="lg"
-                                    rounded="full"
-                                    px="3"
-                                    fontWeight="medium"
-                                >
-                                    {tag}
-                                </Badge>
+                                <TagBadge key={tag} tag={tag} size="lg" />
                             ))}
                         </HStack>
                     )}
@@ -284,7 +275,7 @@ function BackToCalendarLink() {
             <Tooltip content="Back to the All Campus Events calendar">
                 <Button asChild variant="ghost" size="sm" rounded="full" color="fg.muted" ms="-3">
                     <RouterLink to={ROUTES.home}>
-                        <PiArrowLeft aria-hidden />
+                        <TbArrowLeft aria-hidden />
                         All Campus Events
                     </RouterLink>
                 </Button>
