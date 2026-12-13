@@ -12,7 +12,7 @@ As described in Part 3 of our report, we use Vitest for our unit tests and Playw
 end-to-end (e2e) tests.
 
 | Test type        | Tool       | Directory        | File pattern              | Command             |
-|------------------|------------|------------------|---------------------------|---------------------|
+| ---------------- | ---------- | ---------------- | ------------------------- | ------------------- |
 | Unit             | Vitest     | [`unit/`](unit/) | `*.test.ts`, `*.test.tsx` | `npm run test:unit` |
 | End-to-end (e2e) | Playwright | [`e2e/`](e2e/)   | `*.spec.ts`               | `npm run test:e2e`  |
 
@@ -65,7 +65,7 @@ tests/
 ## Functional Requirements
 
 | ID    | Requirement                                                                                                                                                                            | Priority     | How to Test (Part 4)                                                                                                                                         | Test File                                              | Status      |
-|-------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------|-------------|
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ | ----------- |
 | FR-1  | Clicking an event in the week calendar overview takes the user to the event page                                                                                                       | Must-have    | An e2e (end-to-end) test that clicks an event and expects the event page to appear.                                                                          | [`e2e/calendar.spec.ts`](e2e/calendar.spec.ts)         | Placeholder |
 | FR-2  | Apply and clear filters on the side bar filters the events listed on the overview                                                                                                      | Must-have    | An e2e test that checks on different filters, checks that events on the calendar are filtered, then clears them and rechecks events.                         | [`e2e/filters.spec.ts`](e2e/filters.spec.ts)           | Implemented |
 | FR-3  | Save an event from the week calendar overview; adds the event to the user's saved events list and appears in the saved tab                                                             | Must-have    | An e2e test that clicks save from the calendar page and expects the user's saved_events list to increases/decreases                                          | [`e2e/saved-events.spec.ts`](e2e/saved-events.spec.ts) | Placeholder |
@@ -80,7 +80,7 @@ tests/
 ## Data Requirements
 
 | ID   | Requirement                                                                    | Priority  | How to Test (Part 4)                                                                            | Test File                                                | Status      |
-|------|--------------------------------------------------------------------------------|-----------|-------------------------------------------------------------------------------------------------|----------------------------------------------------------|-------------|
+| ---- | ------------------------------------------------------------------------------ | --------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ----------- |
 | DR-1 | Saved Events must persist across sessions                                      | Must-have | A Unit test that checks that events are stored in local storage.                                | [`unit/studentStore.test.ts`](unit/studentStore.test.ts) | Implemented |
 | DR-2 | Followed Clubs must persist across sessions                                    | Must-have | A Unit test that checks that followed clubs are stored in local storage.                        | [`unit/studentStore.test.ts`](unit/studentStore.test.ts) | Implemented |
 | DR-3 | Filters must persist across page navigation, but not sessions.                 | Must-have | An e2e test that checks that filters are kept after navigating to different pages.              | [`e2e/persistence.spec.ts`](e2e/persistence.spec.ts)     | Implemented |
@@ -88,14 +88,14 @@ tests/
 
 ## Interface and Interaction Requirements
 
-| ID   | Requirement                                      | Priority  | How to Test (Part 4)                                                                 | Test File                                      | Status      |
-|------|--------------------------------------------------|-----------|--------------------------------------------------------------------------------------|------------------------------------------------|-------------|
+| ID   | Requirement                                      | Priority  | How to Test (Part 4)                                                                 | Test File                                      | Status                                                                             |
+| ---- | ------------------------------------------------ | --------- | ------------------------------------------------------------------------------------ | ---------------------------------------------- | ---------------------------------------------------------------------------------- |
 | IR-1 | All clickable UI components must have a tool tip | Must-have | e2e tests that simulate hover behavior on clickable components and expect a tooltip. | [`e2e/tooltips.spec.ts`](e2e/tooltips.spec.ts) | Partial (navbar, event page, browse clubs, Saved Events, home filters implemented) |
 
 ## Constraint Requirements
 
 | ID   | Requirement                                                                        | Priority  | How to Test (Part 4)                                                            | Test File                                            | Status      |
-|------|------------------------------------------------------------------------------------|-----------|---------------------------------------------------------------------------------|------------------------------------------------------|-------------|
+| ---- | ---------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------- | ---------------------------------------------------- | ----------- |
 | CR-1 | The interface must load and run entirely client-side, with no server required      | Must-have | This constraint is inherent to our tech stack, so we don't need to add tests.   | [`e2e/constraints.spec.ts`](e2e/constraints.spec.ts) | Implemented |
 | CR-2 | Calendar component doesn't support mobile viewport                                 | Must-have | An end-to-end test that expects a warning/error when the viewport is too small. | [`e2e/constraints.spec.ts`](e2e/constraints.spec.ts) | Implemented |
 | CR-3 | The system must not require user account creation, there is no authentication flow | Must-have | Run our end-to-end tests with clean cookies and local storage.                  | [`e2e/constraints.spec.ts`](e2e/constraints.spec.ts) | Implemented |
@@ -109,15 +109,16 @@ own origin, confirming that no external server is required.
 These tests are not tied to a Part 4 requirement. They verify that the project builds and
 the interface runs.
 
-| Test                                              | Test File                                    | Status      |
-|---------------------------------------------------|----------------------------------------------|-------------|
-| The home page renders                             | [`unit/smoke.test.tsx`](unit/smoke.test.tsx) | Implemented |
-| Every route renders its page; navbar marks and navigates to the current page | [`unit/routes.test.tsx`](unit/routes.test.tsx) | Implemented |
-| The interface loads in the browser without errors | [`e2e/smoke.spec.ts`](e2e/smoke.spec.ts)     | Implemented |
-| UI store: week navigation, filters, session-only (store side of DR-3/DR-4) | [`unit/uiStore.test.ts`](unit/uiStore.test.ts) | Implemented |
-| Calendar selectors: week range, tag/club filter logic, week helpers | [`unit/selectors.test.ts`](unit/selectors.test.ts) | Implemented |
-| Seed data: unique ids, events reference real clubs, valid times | [`unit/seedData.test.ts`](unit/seedData.test.ts) | Implemented |
-| StudentStore edge cases: empty and corrupt localStorage | [`unit/studentStore.test.ts`](unit/studentStore.test.ts) | Implemented |
-| Event page shows the event's details, and a message for an unknown event | [`e2e/event-page.spec.ts`](e2e/event-page.spec.ts) | Implemented |
-| Browse Clubs page: club cards, fuzzy search, followed clubs sidebar, navigation | [`e2e/clubs.spec.ts`](e2e/clubs.spec.ts) | Implemented |
-| .ics calendar file: UTC times, escaping, line wrapping (supports FR-5) | [`unit/ics.test.ts`](unit/ics.test.ts) | Implemented |
+| Test                                                                               | Test File                                                                                          | Status      |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ----------- |
+| The home page renders                                                              | [`unit/smoke.test.tsx`](unit/smoke.test.tsx)                                                       | Implemented |
+| Every route renders its page; navbar marks and navigates to the current page       | [`unit/routes.test.tsx`](unit/routes.test.tsx)                                                     | Implemented |
+| The interface loads in the browser without errors                                  | [`e2e/smoke.spec.ts`](e2e/smoke.spec.ts)                                                           | Implemented |
+| UI store: week navigation, filters, session-only (store side of DR-3/DR-4)         | [`unit/uiStore.test.ts`](unit/uiStore.test.ts)                                                     | Implemented |
+| Calendar selectors: week range, tag/club filter logic, week helpers                | [`unit/selectors.test.ts`](unit/selectors.test.ts)                                                 | Implemented |
+| Seed data: unique ids, events reference real clubs, valid times                    | [`unit/seedData.test.ts`](unit/seedData.test.ts)                                                   | Implemented |
+| StudentStore edge cases: empty and corrupt localStorage                            | [`unit/studentStore.test.ts`](unit/studentStore.test.ts)                                           | Implemented |
+| Event page shows the event's details, and a message for an unknown event           | [`e2e/event-page.spec.ts`](e2e/event-page.spec.ts)                                                 | Implemented |
+| Browse Clubs page: club cards, fuzzy search, followed clubs sidebar, navigation    | [`e2e/clubs.spec.ts`](e2e/clubs.spec.ts)                                                           | Implemented |
+| Club Profile: upcoming events shown, past events in a disclosure closed by default | [`unit/clubProfile.test.tsx`](unit/clubProfile.test.tsx), [`e2e/clubs.spec.ts`](e2e/clubs.spec.ts) | Implemented |
+| .ics calendar file: UTC times, escaping, line wrapping (supports FR-5)             | [`unit/ics.test.ts`](unit/ics.test.ts)                                                             | Implemented |

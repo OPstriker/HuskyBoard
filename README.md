@@ -32,13 +32,13 @@ Team 3, CS3484
 Components + Flux: React components build the UI, and Zustand stores manage the data.
 Any component can read a store or call its actions.
 
-| Layer | Location | Responsibility |
-|---|---|---|
-| Types | `src/types/` | `CampusEvent`, `Club`, `Student` |
-| Seed data | `src/data/` | JSON stub data for clubs and events |
-| Stores | `src/stores/` | `useEventStore` and `useClubStore` (seeded from the JSON), `useStudentStore` (saved events and followed clubs, persisted to localStorage), `useUiStore` (selected week and filters, in memory only) |
-| Selectors | `src/stores/selectors.ts` | Pure functions that derive which events the calendar shows for the selected week and filters |
-| Helpers | `src/utils/week.ts` | Week math for the calendar (weeks start on Sunday) |
+| Layer     | Location                  | Responsibility                                                                                                                                                                                      |
+| --------- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Types     | `src/types/`              | `CampusEvent`, `Club`, `Student`                                                                                                                                                                    |
+| Seed data | `src/data/`               | JSON stub data for clubs and events                                                                                                                                                                 |
+| Stores    | `src/stores/`             | `useEventStore` and `useClubStore` (seeded from the JSON), `useStudentStore` (saved events and followed clubs, persisted to localStorage), `useUiStore` (selected week and filters, in memory only) |
+| Selectors | `src/stores/selectors.ts` | Pure functions that derive which events the calendar shows for the selected week and filters                                                                                                        |
+| Helpers   | `src/utils/week.ts`       | Week math for the calendar (weeks start on Sunday)                                                                                                                                                  |
 
 ## Getting Started
 
@@ -72,12 +72,12 @@ npm run preview
 
 ## Tests
 
-| Command | Description |
-|---|---|
-| `npm test` | Run unit tests in watch mode |
-| `npm run test:unit` | Run unit tests once |
-| `npm run test:e2e` | Build the app and run end-to-end tests |
-| `npm run test:all` | Run all tests |
+| Command             | Description                            |
+| ------------------- | -------------------------------------- |
+| `npm test`          | Run unit tests in watch mode           |
+| `npm run test:unit` | Run unit tests once                    |
+| `npm run test:e2e`  | Build the app and run end-to-end tests |
+| `npm run test:all`  | Run all tests                          |
 
 See [tests/README.md](tests/README.md) for the test directory structure and how each
 test corresponds to the requirements in Part 4 of our report.

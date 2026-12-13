@@ -167,3 +167,29 @@ test('Browse Clubs page navigates to club profile when clicking a club card', as
     await expect(page).toHaveURL('/clubs/cheese-club')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 })
+
+test('Club Profile shows upcoming events and tucks past events into a disclosure', async ({
+    page,
+}) => {
+    // Freeze "now" so KASA has 1 upcoming and 2 past events no matter when this runs.
+    await page.clock.setFixedTime(new Date('2026-12-10T12:00:00-05:00'))
+    await page.goto('/clubs/kasa')
+    const main = page.getByRole('main')
+    const pastList = main.getByRole('list', { name: /past events/ })
+
+    await expect(
+        main.getByRole('list', { name: /upcoming events/ }).getByRole('listitem'),
+    ).toHaveCount(1)
+
+    const trigger = main.getByRole('button', { name: 'Past events (2)' })
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    await expect(pastList).toHaveCount(0)
+
+    await trigger.click()
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    await expect(pastList.getByRole('listitem')).toHaveCount(2)
+
+    await trigger.click()
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    await expect(pastList).toHaveCount(0)
+})
