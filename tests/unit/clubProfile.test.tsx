@@ -40,10 +40,11 @@ describe('Club Profile events', () => {
         expect(trigger).toHaveAttribute('aria-expanded', 'true')
         const past = await screen.findByRole('list', { name: /past events/ })
         // Most recent first
-        expect(within(past).getAllByRole('link').map((link) => link.textContent)).toEqual([
-            titleOf('kasa-live-dating-show'),
-            titleOf('kasa-hwachae-night'),
-        ])
+        expect(
+            within(past)
+                .getAllByRole('link')
+                .map((link) => link.textContent),
+        ).toEqual([titleOf('kasa-live-dating-show'), titleOf('kasa-hwachae-night')])
 
         await user.click(trigger)
         await waitFor(() => expect(trigger).toHaveAttribute('aria-expanded', 'false'))

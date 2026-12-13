@@ -85,7 +85,11 @@ function NavItemLink({ item }: { item: NavItem }) {
                     {({ isActive }) => (
                         <>
                             <Icon boxSize="7">
-                                {isActive ? <FilledIcon aria-hidden /> : <OutlineIcon aria-hidden />}
+                                {isActive ? (
+                                    <FilledIcon aria-hidden />
+                                ) : (
+                                    <OutlineIcon aria-hidden />
+                                )}
                             </Icon>
                             <Text as="span" fontSize="xs">
                                 {label}

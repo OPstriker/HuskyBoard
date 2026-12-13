@@ -87,10 +87,7 @@ export function ClubProfilePage() {
                 ) : upcoming.length === 0 ? (
                     <Text color="fg.muted">No upcoming events.</Text>
                 ) : (
-                    <ClubEventList
-                        events={upcoming}
-                        aria-label={`${club.name} upcoming events`}
-                    />
+                    <ClubEventList events={upcoming} aria-label={`${club.name} upcoming events`} />
                 )}
 
                 {past.length > 0 && (

@@ -8,9 +8,9 @@ import { routes } from './routes'
 const router = createBrowserRouter(routes)
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <ChakraProvider value={defaultSystem}>
-      <RouterProvider router={router} />
-    </ChakraProvider>
-  </StrictMode>,
+    <StrictMode>
+        <ChakraProvider value={defaultSystem}>
+            <RouterProvider router={router} />
+        </ChakraProvider>
+    </StrictMode>,
 )

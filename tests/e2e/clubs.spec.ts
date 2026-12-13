@@ -144,7 +144,9 @@ test('Club Profile shows upcoming events and tucks past events into a disclosure
     const main = page.getByRole('main')
     const pastList = main.getByRole('list', { name: /past events/ })
 
-    await expect(main.getByRole('list', { name: /upcoming events/ }).getByRole('listitem')).toHaveCount(1)
+    await expect(
+        main.getByRole('list', { name: /upcoming events/ }).getByRole('listitem'),
+    ).toHaveCount(1)
 
     const trigger = main.getByRole('button', { name: 'Past events (2)' })
     await expect(trigger).toHaveAttribute('aria-expanded', 'false')

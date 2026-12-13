@@ -1,5 +1,9 @@
 // DR-1 and DR-2 test the StudentStore.
-import { createStudentStore, sortSavedNewestFirst, STUDENT_STORAGE_KEY } from '../../src/stores/studentStore'
+import {
+    createStudentStore,
+    sortSavedNewestFirst,
+    STUDENT_STORAGE_KEY,
+} from '../../src/stores/studentStore'
 
 /** Simulates closing the tab and reopening the app: a brand-new store over the same localStorage. */
 const newSession = () => createStudentStore()
@@ -14,7 +18,9 @@ describe('StudentStore persistence', () => {
         store.getState().toggleSaved('hwachae')
 
         expect(store.getState().savedEvents.map((s) => s.eventId)).toEqual(['hwachae'])
-        expect(storedStudent().savedEvents).toEqual([expect.objectContaining({ eventId: 'hwachae' })])
+        expect(storedStudent().savedEvents).toEqual([
+            expect.objectContaining({ eventId: 'hwachae' }),
+        ])
     })
 
     it('DR-1: saved events are restored from localStorage on reload', () => {
