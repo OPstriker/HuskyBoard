@@ -97,7 +97,8 @@ export function FilterSidebar({
             bg="bg"
         >
             <Box position="sticky" top="72px" maxH="calc(100vh - 72px)" overflowY="auto" p="5">
-                <Flex justify="space-between" align="center" gap="2" mb="4" minH="7">
+                {/* As tall as the "Clear all" button (size xs), so the list below doesn't shift when it appears */}
+                <Flex justify="space-between" align="center" gap="2" mb="4" minH="8">
                     <HStack gap="2" minW="0">
                         <Heading id="filters-heading" as="h2" size="md" letterSpacing="tight">
                             Filters
