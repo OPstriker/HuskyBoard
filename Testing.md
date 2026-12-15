@@ -47,14 +47,13 @@ A failing test is marked `×` and shows the expected and received values under i
 
 ```
   ✓  12 [chromium] › tests/e2e/filters.spec.ts:5:1 › FR-2: applying and clearing sidebar filters filters the calendar (1.2s)
-  -  3 [chromium] › tests/e2e/calendar.spec.ts:3:1 › FR-1: clicking an event card opens the event page
-  ✘  35 [chromium] › tests/e2e/tooltips.spec.ts:59:1 › IR-1: browse clubs page buttons and links show a tooltip on hover (5.3s)
+  ✓  4 [chromium] › tests/e2e/calendar.spec.ts:23:1 › FR-6: change weeks with the arrows or the date-picker pop-up (1.6s)
 ```
 
-- `✓` passed. `✘` failed. `-` skipped (a placeholder marked `test.fixme`).
+- `✓` passed. `✘` failed. `-` skipped (none are skipped in the current suite).
 - The text after the last `›` is the test name. Its prefix (`FR-2`) is the requirement in the
   tables below.
-- The run ends with a count, for example `32 passed, 5 skipped`. For a failure, Playwright
+- The run ends with a count. The full suite currently gives `37 passed`. For a failure, Playwright
   prints the step that failed and saves a screenshot and trace in `test-results/`. Run
   `npx playwright show-report` to browse them.
 
@@ -104,34 +103,31 @@ tests/
 
 ## What Is Tested
 
-**Status key:** **Automated** = the test is written and runs in the suite.
-**Placeholder** = declared with `test.fixme()`, so it is reported as skipped and the
-requirement is checked by hand for now (see [What Is Not Tested
-Automatically](#what-is-not-tested-automatically)).
+Every requirement below has at least one automated test, and all of them pass.
 
 ### Functional Requirements
 
-| ID    | Requirement                                                                                                       | Priority     | Tests                                                                                                                                                                                                                                         | Status                                         |
-| ----- | ----------------------------------------------------------------------------------------------------------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| FR-1  | Clicking an event in the week calendar overview takes the user to the event page                                  | Must-have    | [`e2e/calendar.spec.ts`](tests/e2e/calendar.spec.ts)                                                                                                                                                                                          | Placeholder                                    |
-| FR-2  | Applying and clearing filters on the sidebar filters the events listed on the overview                            | Must-have    | [`e2e/filters.spec.ts`](tests/e2e/filters.spec.ts): apply and clear tag and club filters; a filter with no matches shows an empty notice; the sidebar doesn't shift. Filter logic in [`unit/selectors.test.ts`](tests/unit/selectors.test.ts) | Automated                                      |
-| FR-3  | Saving an event from the week calendar overview adds it to the saved events list and the Saved tab                | Must-have    | [`e2e/saved-events.spec.ts`](tests/e2e/saved-events.spec.ts)                                                                                                                                                                                  | Placeholder                                    |
-| FR-4  | Saving/unsaving an event from the event details page adds/removes it from the saved events list and the Saved tab | Must-have    | [`e2e/saved-events.spec.ts`](tests/e2e/saved-events.spec.ts): save and unsave from the event page; Saved Events order, row click, unsave, and empty state                                                                                     | Automated                                      |
-| FR-5  | Downloading an event from the event details page creates a .ics file and shows a download message                 | Must-have    | [`e2e/event-page.spec.ts`](tests/e2e/event-page.spec.ts): file name and message. [`unit/ics.test.ts`](tests/unit/ics.test.ts): file contents (UTC times, escaping, line wrapping)                                                             | Automated                                      |
-| FR-6  | Browsing weeks with the arrows or by typing a date in the month pop-up; scrolling through a day                   | Must-have    | [`e2e/calendar.spec.ts`](tests/e2e/calendar.spec.ts). Week math in [`unit/selectors.test.ts`](tests/unit/selectors.test.ts) and [`unit/uiStore.test.ts`](tests/unit/uiStore.test.ts)                                                          | Placeholder (store and helper logic automated) |
-| FR-7  | Following/unfollowing a club from the event details page makes it filterable through Following                    | Must-have    | [`e2e/clubs.spec.ts`](tests/e2e/clubs.spec.ts): follow/unfollow updates the followed list and the Following filter                                                                                                                            | Automated                                      |
-| FR-8  | Clicking a club on the event details page opens the club's profile                                                | Must-have    | [`e2e/navigation.spec.ts`](tests/e2e/navigation.spec.ts): the correct club opens; Back returns to the previous page                                                                                                                           | Automated                                      |
-| FR-9  | Each navbar icon navigates to its page                                                                            | Must-have    | [`e2e/navigation.spec.ts`](tests/e2e/navigation.spec.ts), [`unit/routes.test.tsx`](tests/unit/routes.test.tsx)                                                                                                                                | Automated                                      |
-| FR-10 | Hovering over an event in the calendar shows a preview pop-up of the event's graphic                              | Nice-to-have | [`e2e/calendar.spec.ts`](tests/e2e/calendar.spec.ts)                                                                                                                                                                                          | Automated                                      |
+| ID    | Requirement                                                                                                       | Priority     | Tests                                                                                                                                                                                                                                                                                               | Status    |
+| ----- | ----------------------------------------------------------------------------------------------------------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| FR-1  | Clicking an event in the week calendar overview takes the user to the event page                                  | Must-have    | [`e2e/calendar.spec.ts`](tests/e2e/calendar.spec.ts): clicking a card opens that event's page with its title, club, date and location                                                                                                                                                               | Automated |
+| FR-2  | Applying and clearing filters on the sidebar filters the events listed on the overview                            | Must-have    | [`e2e/filters.spec.ts`](tests/e2e/filters.spec.ts): apply and clear tag and club filters; a filter with no matches shows an empty notice; the sidebar doesn't shift. Filter logic in [`unit/selectors.test.ts`](tests/unit/selectors.test.ts)                                                       | Automated |
+| FR-3  | Saving an event from the week calendar overview adds it to the saved events list and the Saved tab                | Must-have    | [`e2e/saved-events.spec.ts`](tests/e2e/saved-events.spec.ts): saving two events from the calendar lists them newest first; clicking the bookmark again removes it                                                                                                                                   | Automated |
+| FR-4  | Saving/unsaving an event from the event details page adds/removes it from the saved events list and the Saved tab | Must-have    | [`e2e/saved-events.spec.ts`](tests/e2e/saved-events.spec.ts): save and unsave from the event page; Saved Events order, row click, unsave, and empty state                                                                                                                                           | Automated |
+| FR-5  | Downloading an event from the event details page creates a .ics file and shows a download message                 | Must-have    | [`e2e/event-page.spec.ts`](tests/e2e/event-page.spec.ts): file name and message. [`unit/ics.test.ts`](tests/unit/ics.test.ts): file contents (UTC times, escaping, line wrapping)                                                                                                                   | Automated |
+| FR-6  | Browsing weeks with the arrows or by typing a date in the month pop-up; scrolling through a day                   | Must-have    | [`e2e/calendar.spec.ts`](tests/e2e/calendar.spec.ts): arrows, typing a date, an unreadable date, picking a day across a year boundary, Today, and per-day scrolling. Week math in [`unit/selectors.test.ts`](tests/unit/selectors.test.ts) and [`unit/uiStore.test.ts`](tests/unit/uiStore.test.ts) | Automated |
+| FR-7  | Following/unfollowing a club from the event details page makes it filterable through Following                    | Must-have    | [`e2e/clubs.spec.ts`](tests/e2e/clubs.spec.ts): follow/unfollow updates the followed list and the Following filter                                                                                                                                                                                  | Automated |
+| FR-8  | Clicking a club on the event details page opens the club's profile                                                | Must-have    | [`e2e/navigation.spec.ts`](tests/e2e/navigation.spec.ts): the correct club opens; Back returns to the previous page                                                                                                                                                                                 | Automated |
+| FR-9  | Each navbar icon navigates to its page                                                                            | Must-have    | [`e2e/navigation.spec.ts`](tests/e2e/navigation.spec.ts), [`unit/routes.test.tsx`](tests/unit/routes.test.tsx)                                                                                                                                                                                      | Automated |
+| FR-10 | Hovering over an event in the calendar shows a preview pop-up of the event's graphic                              | Nice-to-have | [`e2e/calendar.spec.ts`](tests/e2e/calendar.spec.ts)                                                                                                                                                                                                                                                | Automated |
 
 ### Data Requirements
 
-| ID   | Requirement                                                                  | Priority  | Tests                                                                                                                                                                                                | Status                             |
-| ---- | ---------------------------------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
-| DR-1 | Saved events persist across sessions                                         | Must-have | [`unit/studentStore.test.ts`](tests/unit/studentStore.test.ts): saving writes to localStorage, unsaving removes it, reload restores it; empty and corrupt storage                                    | Automated                          |
-| DR-2 | Followed clubs persist across sessions                                       | Must-have | [`unit/studentStore.test.ts`](tests/unit/studentStore.test.ts): same cases as DR-1                                                                                                                   | Automated                          |
-| DR-3 | Filters persist across page navigation, but not sessions                     | Must-have | [`e2e/persistence.spec.ts`](tests/e2e/persistence.spec.ts), [`unit/uiStore.test.ts`](tests/unit/uiStore.test.ts)                                                                                     | Automated                          |
-| DR-4 | The selected calendar week persists across page navigation, but not sessions | Must-have | [`e2e/persistence.spec.ts`](tests/e2e/persistence.spec.ts), [`unit/uiStore.test.ts`](tests/unit/uiStore.test.ts): the week is never written to storage, and a new session starts on the current week | Placeholder (store side automated) |
+| ID   | Requirement                                                                  | Priority  | Tests                                                                                                                                                                                                                                                                      | Status    |
+| ---- | ---------------------------------------------------------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| DR-1 | Saved events persist across sessions                                         | Must-have | [`unit/studentStore.test.ts`](tests/unit/studentStore.test.ts): saving writes to localStorage, unsaving removes it, reload restores it; empty and corrupt storage                                                                                                          | Automated |
+| DR-2 | Followed clubs persist across sessions                                       | Must-have | [`unit/studentStore.test.ts`](tests/unit/studentStore.test.ts): same cases as DR-1                                                                                                                                                                                         | Automated |
+| DR-3 | Filters persist across page navigation, but not sessions                     | Must-have | [`e2e/persistence.spec.ts`](tests/e2e/persistence.spec.ts), [`unit/uiStore.test.ts`](tests/unit/uiStore.test.ts)                                                                                                                                                           | Automated |
+| DR-4 | The selected calendar week persists across page navigation, but not sessions | Must-have | [`e2e/persistence.spec.ts`](tests/e2e/persistence.spec.ts): the week stays the same after visiting Browse Clubs or an event page, and a new session starts on the current week. [`unit/uiStore.test.ts`](tests/unit/uiStore.test.ts): the week is never written to storage | Automated |
 
 ### Interface and Interaction Requirements
 
@@ -158,8 +154,10 @@ Beyond the happy path, the suite checks:
   saved, a Browse Clubs search with no results, and a club with no upcoming events.
 - **Bad input:** a URL for an event or club that doesn't exist, and corrupt or missing
   localStorage data.
+- **Bad input:** a date typed into the week picker that can't be read shows an error and
+  leaves the calendar where it was.
 - **Edge cases:** an event that is still happening counts as upcoming; week navigation across
-  months and years; .ics text with commas, semicolons, and new lines; tags missing from the
+  months and years, including a week with no events; .ics text with commas, semicolons, and new lines; tags missing from the
   color list fall back to gray.
 
 ### Other Tests
@@ -179,22 +177,14 @@ data.
 
 ## What Is Not Tested Automatically
 
-The requirements below are still placeholders in the suite. Until their tests are written,
-check them by hand with `npm run dev` (see [Instructions.md](Instructions.md)). Use a window at
-least 1024 px wide and go to the week of **December 6–12, 2026** (click the date range button
-above the calendar, type `12/09/2026`, click **Go**).
+Every must-have requirement has an automated test, so no requirement depends on a manual check.
+A few things are hard to judge automatically. To check them by hand, run `npm run dev` (see
+[Instructions.md](Instructions.md)), use a window at least 1024 px wide, and go to the week of
+**December 6–12, 2026** (click the date range button above the calendar, type `12/09/2026`,
+click **Go**).
 
-| ID   | How to check it manually                                                                                                                                                                                                                                                                                                     |
-| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| FR-1 | Click any event card on the calendar. The event page opens with that event's title, club, date, time, location, poster, and description.                                                                                                                                                                                     |
-| FR-3 | Click the bookmark on a calendar event card. It fills in. Open **Saved Events**: the event is at the top. Go back to Home and click the bookmark again. It empties, and the event is gone from Saved Events.                                                                                                                 |
-| FR-6 | Click **Next week** and **Previous week**: the date range and events change by one week. Click the date range button, type `12/16/2026`, click **Go**: the calendar shows December 13–19. Pick a day in the month grid instead: the calendar jumps to that week. In a day with several events, scroll inside the day column. |
-| DR-4 | Move to a different week, open **Browse Clubs**, then click **Home**. The calendar is still on the week you picked. Reload the page: it is back on the current week.                                                                                                                                                         |
-
-## Known Test Issue
-
-`IR-1: browse clubs page buttons and links show a tooltip on hover`
-([`tests/e2e/tooltips.spec.ts`](tests/e2e/tooltips.spec.ts)) currently fails. The
-tooltips are in the code; the test fails because the page scrolls while Playwright moves the
-mouse, which closes the tooltip before the test checks for it. Hover over the Follow buttons
-and the search box's clear button on Browse Clubs to check them by hand.
+| What                                  | How to check it                                                                                                                                                                                       |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Visual layout and posters             | Every page looks finished: posters aren't stretched or cropped badly, text doesn't overlap, and tag colors match between the calendar, sidebar and event page.                                        |
+| The .ics file opens in a calendar app | FR-5's tests check the file name and its contents. On an event page, click **Download (.ics)** and open the file. Google Calendar or Apple Calendar adds the event at the right date, time and place. |
+| Tooltips on every control (IR-1)      | The tests hover over a sample of controls on each page. Hovering over any other button or link should also show a tooltip.                                                                            |
