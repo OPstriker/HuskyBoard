@@ -63,7 +63,7 @@ background model but didn't say which store owns it.
 - **Selectors** (`src/stores/selectors.ts`) are pure functions that work out which events the
   calendar shows for the selected week and filters, and which of a club's events are upcoming
   or past.
-- `previousView` was dropped. Back buttons use the browser's history instead.
+- `previousView` was dropped. The Club Profile's Back button uses the browser's history instead, and the event page links back to All Campus Events.
 
 **Reason:** DR-3 and DR-4 say filters and the selected week must last across page navigation
 but not across sessions, while DR-1 and DR-2 say saved events and followed clubs must last
@@ -125,7 +125,7 @@ an empty gray box makes a page look broken. The generated flyer keeps every page
 finished. We switched to real posters so that testers and graders see what a student would
 actually see, and so the event details match the graphics.
 
-## Browse Clubs: unclear search and followed-clubs sidebar — 2026-12-10
+## Browse Clubs: fuzzy search and followed-clubs sidebar — 2026-12-10
 
 **Change:** Expanded the Browse Clubs search.
 
@@ -145,21 +145,6 @@ don't know a club's exact name or its acronym (KASA, HSG, AKPsi). An exact-match
 show nothing and look like the club doesn't exist. The empty-state button gives a way back to
 the full list.
 
-## Club Profile: past events in a disclosure — 2026-12-13
-
-**Change:** Added past events to the Club Profile.
-
-**Original:** The Club Profile "shows a club's description, a Follow/Following button, and its
-upcoming events."
-
-**Revised:** Upcoming events are always shown, soonest first. Past events are in a
-**Past events** section that starts closed, most recent first, with grayed-out posters. Clubs
-with only past events show "No upcoming events." A Back button returns to the page the student
-came from, or to Browse Clubs if they opened the link directly.
-
-**Reason:** Only showing upcoming events made clubs with recent activity look inactive.
-Students deciding whether to join want to know what a club usually does. Keeping past events
-closed by default leaves the page focused on what's coming up, as the specification describes.
 
 ## Sidebars: two specific sidebars instead of one reusable one — 2026-12-10 and 2026-12-12
 
@@ -208,3 +193,19 @@ implementing a weekly calendar view on smaller viewports." That problem only aff
 calendar. The other pages are single-column lists that already work on a phone. Blocking the
 whole app would also break links shared to a phone, for example a friend texting an event
 page link.
+
+## Club Profile: past events in a disclosure — 2026-12-13
+
+**Change:** Added past events to the Club Profile.
+
+**Original:** The Club Profile "shows a club's description, a Follow/Following button, and its
+upcoming events."
+
+**Revised:** Upcoming events are always shown, soonest first. Past events are in a
+**Past events** section that starts closed, most recent first, with grayed-out posters. Clubs
+with only past events show "No upcoming events." A Back button returns to the page the student
+came from, or to Browse Clubs if they opened the link directly.
+
+**Reason:** Only showing upcoming events made clubs with recent activity look inactive.
+Students deciding whether to join want to know what a club usually does. Keeping past events
+closed by default leaves the page focused on what's coming up, as the specification describes.
