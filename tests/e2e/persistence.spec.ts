@@ -40,8 +40,42 @@ test('DR-3: filters persist across page navigation, not sessions', async ({ brow
     await freshContext.close()
 })
 
-test.fixme('DR-4: selected week persists across page navigation, not sessions', async () => {
-    // 1. Go to Home (/) and move forward one week
-    // 2. Navigate to Browse Clubs, then back to Home and expect the same week shown
-    // 3. Open a new browser context (new session) and expect the current week shown
+test('DR-4: selected week persists across page navigation, not sessions', async ({
+    browser,
+    page,
+}) => {
+    await page.clock.setFixedTime(FIXED_DATE)
+    await page.goto('/')
+
+    const main = page.getByRole('main')
+    const nav = page.getByRole('navigation', { name: 'Main' })
+    const weekButton = (label: string) => main.getByRole('button', { name: label, exact: true })
+
+    // 1. Move forward one week on Home
+    await expect(weekButton('Dec 6 – 12, 2026')).toBeVisible()
+    await main.getByRole('button', { name: 'Next week' }).click()
+    await expect(weekButton('Dec 13 – 19, 2026')).toBeVisible()
+
+    // 2. Go to Browse Clubs, then back to Home and expect the same week
+    await nav.getByRole('link', { name: 'Browse Clubs' }).click()
+    await expect(page).toHaveURL('/clubs')
+    await nav.getByRole('link', { name: 'Home' }).click()
+    await expect(weekButton('Dec 13 – 19, 2026')).toBeVisible()
+
+    // 3. Open an event from that week and return with "All Campus Events"; still the same week
+    await main.getByRole('link', { name: /Cheesegiving/ }).click()
+    await expect(page).toHaveURL('/events/cheese-cheesegiving')
+    await main.getByRole('link', { name: /All Campus Events/ }).click()
+    await expect(weekButton('Dec 13 – 19, 2026')).toBeVisible()
+
+    // 4. Open a new browser context (new session) and expect the current week
+    const freshContext = await browser.newContext()
+    const freshPage = await freshContext.newPage()
+    await freshPage.clock.setFixedTime(FIXED_DATE)
+    await freshPage.goto('/')
+    await expect(
+        freshPage.getByRole('main').getByRole('button', { name: 'Dec 6 – 12, 2026', exact: true }),
+    ).toBeVisible()
+
+    await freshContext.close()
 })

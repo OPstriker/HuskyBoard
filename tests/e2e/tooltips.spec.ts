@@ -1,10 +1,23 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Locator } from '@playwright/test'
 
-test.fixme('IR-1: every clickable component has a tooltip', async () => {
-    // 1. Visit each page
-    // 2. For every button and link, hover it
-    // 3. Expect an element with tooltip to appear
-})
+/**
+ * Scrolls an element into view, waits for the scroll to finish, then hovers it.
+ * Tooltips close when the page scrolls. Playwright's hover() scrolls and moves the
+ * mouse at once, so the browser's scroll event arrives after the pointer and closes
+ * the tooltip. A real user scrolls first and hovers afterwards, as this does.
+ */
+async function scrollThenHover(target: Locator) {
+    await target.scrollIntoViewIfNeeded()
+    await target
+        .page()
+        .evaluate(
+            () =>
+                new Promise((resolve) =>
+                    requestAnimationFrame(() => requestAnimationFrame(resolve)),
+                ),
+        )
+    await target.hover()
+}
 
 test('IR-1: navbar links show a tooltip on hover', async ({ page }) => {
     await page.goto('/')
@@ -63,19 +76,19 @@ test('IR-1: browse clubs page buttons and links show a tooltip on hover', async 
 
     // Club card
     const followButton = main.getByRole('button', { name: 'Follow Cheese Club' })
-    await followButton.hover()
+    await scrollThenHover(followButton)
     await expect(page.getByRole('tooltip').filter({ hasText: 'Follow Cheese Club' })).toBeVisible()
 
     // Followed clubs sidebar
     await followButton.click()
-    await sidebar.getByRole('button', { name: 'Unfollow Cheese Club' }).hover()
+    await scrollThenHover(sidebar.getByRole('button', { name: 'Unfollow Cheese Club' }))
     await expect(
         page.getByRole('tooltip').filter({ hasText: 'Unfollow Cheese Club' }),
     ).toBeVisible()
 
     // Search controls
     await main.getByRole('searchbox', { name: 'Search clubs' }).fill('zzzzzz')
-    await main.getByRole('button', { name: 'Clear search' }).hover()
+    await scrollThenHover(main.getByRole('button', { name: 'Clear search' }))
     await expect(page.getByRole('tooltip').filter({ hasText: 'Clear search' })).toBeVisible()
 })
 

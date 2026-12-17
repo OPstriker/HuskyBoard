@@ -1,10 +1,44 @@
 import { expect, test } from '@playwright/test'
 
-test.fixme('FR-3: saving an event from the calendar adds it to Saved Events', async () => {
-    // 1. Go to Home (/)
-    // 2. Click the bookmark on an event card and expect the bookmark to fill in
-    // 3. Go to Saved Events and expect the event at the top of the list
-    // 4. Click the bookmark again and expect the event removed from Saved Events
+test('FR-3: saving an event from the calendar adds it to Saved Events', async ({ page }) => {
+    // Wednesday, Dec 9 2026. The calendar opens on the week of Dec 6–12.
+    await page.clock.setFixedTime(new Date('2026-12-09T12:00:00-05:00'))
+    await page.goto('/')
+
+    const main = page.getByRole('main')
+    const nav = page.getByRole('navigation', { name: 'Main' })
+    const savedRows = page.getByRole('list', { name: 'Saved events' }).getByRole('listitem')
+
+    // 1. Click the bookmark on two event cards and expect each bookmark to fill in
+    await main.getByRole('button', { name: 'Save Case Workshop' }).click()
+    await expect(
+        main.getByRole('button', { name: 'Remove Case Workshop from saved events' }),
+    ).toHaveAttribute('aria-pressed', 'true')
+
+    await page.clock.setFixedTime(new Date('2026-12-09T12:05:00-05:00'))
+    await main.getByRole('button', { name: 'Save Live Dating Show' }).click()
+    await expect(
+        main.getByRole('button', { name: 'Remove Live Dating Show from saved events' }),
+    ).toHaveAttribute('aria-pressed', 'true')
+
+    // 2. Go to Saved Events and expect both, the most recently saved at the top
+    await nav.getByRole('link', { name: 'Saved Events' }).click()
+    await expect(savedRows).toHaveCount(2)
+    await expect(savedRows.nth(0)).toContainText('Live Dating Show')
+    await expect(savedRows.nth(1)).toContainText('Case Workshop')
+
+    // 3. Back on Home the bookmarks are still filled; click one again to unsave it
+    await nav.getByRole('link', { name: 'Home' }).click()
+    await main.getByRole('button', { name: 'Remove Live Dating Show from saved events' }).click()
+    await expect(main.getByRole('button', { name: 'Save Live Dating Show' })).toHaveAttribute(
+        'aria-pressed',
+        'false',
+    )
+
+    // 4. Saved Events no longer lists it
+    await nav.getByRole('link', { name: 'Saved Events' }).click()
+    await expect(savedRows).toHaveCount(1)
+    await expect(savedRows.nth(0)).toContainText('Case Workshop')
 })
 
 test('FR-4: saving/unsaving from the event page updates the saved events list', async ({
