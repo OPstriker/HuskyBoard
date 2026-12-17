@@ -59,7 +59,7 @@ the next free port, so open the `Local:` URL the terminal prints.)
   Tags) and a weekly calendar from Sunday to Saturday on the right.
 - **The calendar opens on the current week.** The sample events are scheduled from
   **December 2 to December 19, 2026**. If the current week has no events, click the date
-  range button above the calendar (it has a calendar icon), type `12/09/2026` into the box,
+  range button above the calendar (it has a calendar icon), replace the date in the box with `12/09/2026`,
   and click **Go**. You can also use the **Previous week** / **Next week** arrows.
 
 Press `Ctrl+C` in the terminal to stop the app.
