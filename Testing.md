@@ -180,7 +180,7 @@ data.
 Every must-have requirement has an automated test, so no requirement depends on a manual check.
 A few things are hard to judge automatically. To check them by hand, run `npm run dev` (see
 [Instructions.md](Instructions.md)), use a window at least 1024 px wide, and go to the week of
-**December 6–12, 2026** (click the date range button above the calendar, type `12/09/2026`,
+**December 6–12, 2026** (click the date range button above the calendar, replace the date in the box with `12/09/2026`,
 click **Go**).
 
 | What                                  | How to check it                                                                                                                                                                                       |
